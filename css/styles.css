@@ -445,10 +445,11 @@ a:hover .monogram-mark {
 
 .brand-wordmark .brand-name {
   font-family: var(--font-serif);
-  font-size: 1.28rem;
+  font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: -0.015em;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .brand-wordmark .brand-sub {
