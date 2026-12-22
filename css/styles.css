@@ -21,12 +21,20 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+}
+
+a, button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -318,11 +326,11 @@ body main p {
   color: var(--text-secondary);
 }
 
-/* Floating WhatsApp button (56x56 circular + pulse-ring every 4s) */
+/* Floating WhatsApp button (56x56 circular + iPhone safe-area + pulse-ring every 4s) */
 .wa-float {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
   z-index: 50;
   width: 56px;
   height: 56px;
@@ -428,6 +436,17 @@ button:focus-visible {
 
 .mobile-menu[hidden] {
   display: none;
+}
+
+/* Safe-area bottom padding on mobile footer so floating WhatsApp never overlaps */
+.site-footer {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 640px) {
+  .site-footer {
+    padding-bottom: 3rem;
+  }
 }
 
 /* Reduced motion */
