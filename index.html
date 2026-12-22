@@ -473,52 +473,76 @@
 
     <!-- Sobre mí / Mi enfoque -->
     <section id="enfoque" class="border-t border-hairline py-16 sm:py-24 lg:py-28">
-      <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
 
-        <figure class="reveal order-2 lg:order-1 lg:col-span-6">
-          <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-subtle bg-alt">
-            <!-- Reemplazar src por assets/img/consultorio.webp cuando la foto esté disponible -->
-            <img src="assets/img/consultorio-placeholder.svg"
-                 alt="Consultorio psicológico privado en Ciudad de Mendoza - Lic. Martina Cona"
-                 width="1200"
-                 height="900"
-                 class="h-full w-full object-cover object-center"
-                 loading="lazy"
-                 decoding="async">
+          <figure class="reveal order-2 lg:order-1 lg:col-span-6">
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-subtle bg-alt">
+              <!-- Reemplazar src por assets/img/consultorio.webp cuando la foto esté disponible -->
+              <img src="assets/img/consultorio-placeholder.svg"
+                   alt="Consultorio psicológico privado en Ciudad de Mendoza - Lic. Martina Cona"
+                   width="1200"
+                   height="900"
+                   class="h-full w-full object-cover object-center"
+                   loading="lazy"
+                   decoding="async">
+            </div>
+            <figcaption class="mt-3 text-xs text-ink-secondary">
+              Un entorno reservado, cálido y pensado para el encuentro clínico en Mendoza.
+            </figcaption>
+          </figure>
+
+          <div class="order-1 lg:order-2 lg:col-span-6">
+            <p class="reveal text-[11px] font-medium uppercase tracking-[0.22em] text-accent">
+              Mi enfoque
+            </p>
+            <h2 class="reveal mt-4 text-ink" style="--reveal-delay: 80ms">
+              Sobre mí: un espacio más allá del síntoma
+            </h2>
+            <p class="reveal mt-6 text-ink-secondary" style="--reveal-delay: 140ms">
+              Soy Martina Cona, Lic. en Psicología (Mat. 6122) y psicóloga psicoanalista egresada de la Universidad del Aconcagua. Mi trabajo clínico busca ir más allá del alivio puntual del síntoma: propiciar el despliegue del deseo y el enlace con aquello que te resulta significativo, favoreciendo una posición más vital y subjetivamente implicada en tus proyectos y en la cotidianidad.
+            </p>
+
+            <blockquote class="reveal mt-8 border-l-2 border-accent pl-5 font-serif text-2xl italic leading-snug text-ink" style="--reveal-delay: 200ms">
+              “Hacer lugar a la palabra es abrir un tiempo distinto frente a lo que se repite.”
+            </blockquote>
+
+            <div class="reveal mt-8" style="--reveal-delay: 240ms">
+              <a href="https://www.linkedin.com/in/martina-cona-223a98232/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="Ver perfil profesional de la Lic. Martina Cona en LinkedIn"
+                 class="btn-outline inline-flex items-center gap-2 text-sm font-medium">
+                <i data-lucide="linkedin" class="h-4 w-4" stroke-width="1.5" aria-hidden="true"></i>
+                <span>Ver perfil en LinkedIn</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
-          <figcaption class="mt-3 text-xs text-ink-secondary">
-            Un entorno reservado, cálido y pensado para el encuentro clínico en Mendoza.
-          </figcaption>
-        </figure>
 
-        <div class="order-1 lg:order-2 lg:col-span-6">
-          <p class="reveal text-[11px] font-medium uppercase tracking-[0.22em] text-accent">
-            Mi enfoque
-          </p>
-          <h2 class="reveal mt-4 text-ink" style="--reveal-delay: 80ms">
-            Sobre mí: un espacio más allá del síntoma
-          </h2>
-          <p class="reveal mt-6 text-ink-secondary" style="--reveal-delay: 140ms">
-            Soy Martina Cona, Lic. en Psicología (Mat. 6122) y psicóloga psicoanalista egresada de la Universidad del Aconcagua. Mi trabajo clínico busca ir más allá del alivio puntual del síntoma: propiciar el despliegue del deseo y el enlace con aquello que te resulta significativo, favoreciendo una posición más vital y subjetivamente implicada en tus proyectos y en la cotidianidad.
-          </p>
-
-          <blockquote class="reveal mt-8 border-l-2 border-accent pl-5 font-serif text-2xl italic leading-snug text-ink" style="--reveal-delay: 200ms">
-            “Hacer lugar a la palabra es abrir un tiempo distinto frente a lo que se repite.”
-          </blockquote>
-
-          <div class="reveal mt-8" style="--reveal-delay: 240ms">
-            <a href="https://www.linkedin.com/in/martina-cona-223a98232/"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Ver perfil profesional de la Lic. Martina Cona en LinkedIn"
-               class="btn-outline inline-flex items-center gap-2 text-sm font-medium">
-              <i data-lucide="linkedin" class="h-4 w-4" stroke-width="1.5" aria-hidden="true"></i>
-              <span>Ver perfil en LinkedIn</span>
-              <span class="btn-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
         </div>
 
+        <!-- Pilares del encuadre clínico -->
+        <div class="reveal mt-16 grid gap-8 border-t border-hairline pt-10 sm:grid-cols-3 sm:gap-10" style="--reveal-delay: 120ms">
+          <div>
+            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">Confidencialidad</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+              Cada encuentro se sostiene bajo secreto profesional (Mat. 6122), en un entorno cuidado y reservado.
+            </p>
+          </div>
+          <div>
+            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">Escucha singular</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+              Sin recetas universales ni juicios: el proceso se construye a partir de tu historia y tu momento actual.
+            </p>
+          </div>
+          <div>
+            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-accent">Continuidad real</p>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+              Posibilidad de sostener el tratamiento de forma presencial en Mendoza u online, respetando tu ritmo.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -544,6 +568,49 @@
           </div>
 
         </div>
+      </div>
+    </section>
+
+    <!-- Cómo iniciar (3 pasos editoriales) -->
+    <section id="proceso" class="border-b border-hairline bg-canvas py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="max-w-2xl">
+          <p class="reveal text-[11px] font-medium uppercase tracking-[0.22em] text-accent">
+            Primera consulta
+          </p>
+          <h2 class="reveal mt-4 text-ink" style="--reveal-delay: 70ms">
+            Cómo comenzar tu proceso
+          </h2>
+          <p class="reveal mt-4 text-ink-secondary" style="--reveal-delay: 130ms">
+            Dar el primer paso suele generar dudas. Así es el recorrido desde tu primer mensaje hasta el primer encuentro:
+          </p>
+        </div>
+
+        <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-0">
+          <li class="reveal md:pr-10" style="--reveal-delay: 0ms">
+            <span class="font-serif text-3xl italic text-accent">01</span>
+            <h3 class="mt-3 text-ink">Primer contacto</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+              Escribime por WhatsApp contándome brevemente si preferís atención presencial u online y qué te motiva a consultar.
+            </p>
+          </li>
+
+          <li class="reveal border-t border-hairline pt-8 md:border-l md:border-t-0 md:px-10 md:pt-0" style="--reveal-delay: 100ms">
+            <span class="font-serif text-3xl italic text-accent">02</span>
+            <h3 class="mt-3 text-ink">Coordinación de horario</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+              Revisamos disponibilidad en agenda (virtual de lunes a viernes de 8:00 a 20:00 hs o presencial en Ciudad de Mendoza) y confirmamos el turno.
+            </p>
+          </li>
+
+          <li class="reveal border-t border-hairline pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0" style="--reveal-delay: 200ms">
+            <span class="font-serif text-3xl italic text-accent">03</span>
+            <h3 class="mt-3 text-ink">Primera entrevista</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+              Un encuentro confidencial de 45 a 50 minutos para escucharte, despejar dudas sobre el encuadre y acordar cómo continuar.
+            </p>
+          </li>
+        </ol>
       </div>
     </section>
 
