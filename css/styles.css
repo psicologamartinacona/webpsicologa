@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Lic. Martina Cona — Sistema de Diseño y Animaciones
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #F9F7F4;
+  --bg-alt: #F1ECE6;
+  --bg-card: #FFFFFF;
+  --color-primary: #3B4A42;
+  --color-primary-hover: #2C3831;
+  --color-accent: #8B6E5B;
+  --text-primary: #242422;
+  --text-secondary: #5E5E59;
+  --border-subtle: #E4DFD8;
+
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Easing orgánico global */
+  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+/* Tipografía fluida según especificación */
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1.35rem;
+  line-height: 1.28;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+@media (min-width: 768px) {
+  p {
+    font-size: 1.05rem;
+  }
+}
+
+/* Header sticky con backdrop-filter */
+.site-header {
+  background-color: rgba(249, 247, 244, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.35s var(--ease-organic),
+              background-color 0.35s var(--ease-organic),
+              box-shadow 0.35s var(--ease-organic);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(249, 247, 244, 0.94);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: 0 4px 20px rgba(36, 36, 34, 0.04);
+}
+
+/* Scroll Reveal con stagger */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease-organic),
+              transform 0.8s var(--ease-organic);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Imagen Hero en arco editorial + zoom-out sutil */
+.hero-arch {
+  border-radius: 200px 200px 24px 24px;
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  background-color: var(--bg-alt);
+}
+
+.hero-arch img {
+  animation: hero-zoom-in 1s var(--ease-organic) both;
+  will-change: opacity, transform;
+}
+
+@keyframes hero-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Botón primario píldora */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--bg-canvas);
+  border-radius: 9999px;
+  padding: 16px 32px;
+  box-shadow: 0 8px 24px -8px rgba(59, 74, 66, 0.35);
+  transition: background-color 0.35s var(--ease-organic),
+              transform 0.35s var(--ease-organic),
+              box-shadow 0.35s var(--ease-organic);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(59, 74, 66, 0.42);
+}
+
+.btn-light {
+  background-color: var(--bg-canvas);
+  color: var(--color-primary);
+  border-radius: 9999px;
+  padding: 16px 32px;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.35s var(--ease-organic),
+              transform 0.35s var(--ease-organic);
+}
+
+.btn-light:hover {
+  background-color: var(--bg-alt);
+  transform: translateY(-2px);
+}
+
+/* Botón outline header */
+.btn-outline {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  border-radius: 9999px;
+  padding: 10px 20px;
+  transition: background-color 0.3s var(--ease-organic),
+              color 0.3s var(--ease-organic);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--bg-canvas);
+}
+
+/* Tarjetas de servicios */
+.service-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.35s var(--ease-organic),
+              border-color 0.35s var(--ease-organic),
+              box-shadow 0.35s var(--ease-organic);
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+  box-shadow: 0 16px 32px -12px rgba(36, 36, 34, 0.08);
+}
+
+/* Acordeón FAQ con CSS Grid */
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.35rem 0;
+  text-align: left;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  transition: transform 0.35s var(--ease-organic);
+}
+
+.faq-trigger[aria-expanded='true'] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+
+.faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-panel-content {
+  padding-bottom: 1.4rem;
+  color: var(--text-secondary);
+}
+
+/* Botón flotante WhatsApp (56x56 circular + pulse-ring cada 4s) */
+.wa-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 50;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: var(--bg-canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px -6px rgba(59, 74, 66, 0.48);
+  transition: background-color 0.3s var(--ease-organic),
+              transform 0.3s var(--ease-organic);
+  isolation: isolate;
+}
+
+.wa-float:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+.wa-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--color-primary);
+  z-index: -1;
+  animation: pulse-ring 4s var(--ease-organic) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  45%, 100% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+
+/* Focus accesible */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Menú mobile */
+.mobile-menu[hidden] {
+  display: none;
+}
+
+/* Respetar prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-arch img,
+  .wa-float::before {
+    animation: none;
+  }
+
+  .wa-float::before {
+    display: none;
+  }
+
+  .site-header,
+  .btn-primary,
+  .btn-light,
+  .btn-outline,
+  .service-card,
+  .faq-panel,
+  .faq-icon,
+  .wa-float {
+    transition: none;
+  }
+}
