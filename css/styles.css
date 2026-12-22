@@ -90,6 +90,20 @@ body main p {
   }
 }
 
+/* Subtle top reading progress hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  height: 2px;
+  width: 100%;
+  background-color: var(--color-primary);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
 /* Header */
 .site-header {
   background-color: rgba(250, 249, 247, 0.86);
@@ -240,6 +254,22 @@ body main p {
 .btn-outline:hover {
   background-color: var(--color-primary);
   color: var(--bg-canvas);
+}
+
+.btn-primary .btn-arrow,
+.btn-light .btn-arrow,
+.btn-outline .btn-arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--ease-organic);
+}
+
+.btn-primary:hover .btn-arrow,
+.btn-light:hover .btn-arrow {
+  transform: translate(2px, -2px);
+}
+
+.btn-outline:hover .btn-arrow {
+  transform: translateX(3px);
 }
 
 /* Editorial hairline rows (replaces generic boxy icon cards) */
@@ -438,6 +468,88 @@ button:focus-visible {
   display: none;
 }
 
+/* Mini WhatsApp popup card */
+.wa-popup {
+  position: fixed;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  z-index: 50;
+  width: min(320px, calc(100vw - 40px));
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: 0 20px 44px -16px rgba(26, 26, 24, 0.22);
+  overflow: hidden;
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-organic),
+              transform 0.3s var(--ease-organic);
+}
+
+.wa-popup.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.wa-popup[hidden] {
+  display: none;
+}
+
+.wa-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: var(--bg-alt);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.wa-popup-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  transition: background-color 0.2s var(--ease-organic),
+              color 0.2s var(--ease-organic);
+}
+
+.wa-popup-close:hover {
+  background-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.wa-popup-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.wa-popup-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #2f6f4f;
+  flex-shrink: 0;
+}
+
+.wa-popup-bubble {
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px 14px 14px 14px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
 /* Safe-area bottom padding on mobile footer so floating WhatsApp never overlaps */
 .site-footer {
   padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
@@ -480,7 +592,15 @@ button:focus-visible {
   .topic-row-inner,
   .faq-panel,
   .faq-icon,
-  .wa-float {
+  .wa-popup,
+  .wa-float,
+  .btn-primary .btn-arrow,
+  .btn-light .btn-arrow,
+  .btn-outline .btn-arrow {
     transition: none;
+  }
+
+  .scroll-progress {
+    display: none;
   }
 }

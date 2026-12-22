@@ -1,10 +1,18 @@
 (() => {
   const header = document.querySelector('.site-header');
+  const progress = document.getElementById('scroll-progress');
   const menuBtn = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
 
-  // Header scroll state
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+  // Header scroll state + reading progress hairline
+  const onScroll = () => {
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 24);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    }
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -18,11 +26,36 @@
   menuBtn?.addEventListener('click', () => setMenuOpen(mobileMenu.hidden));
   mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileMenu && !mobileMenu.hidden) {
-      setMenuOpen(false);
-      menuBtn?.focus();
+    if (e.key === 'Escape' && mobileMenu && !mobileMenu.hidden) { setMenuOpen(false); menuBtn?.focus(); }
+    if (e.key === 'Escape' && waPopup && !waPopup.hidden) { setWaOpen(false, true); waBtn?.focus(); }
+  });
+
+  // Mini WhatsApp popup (auto-opens once after 6s unless dismissed)
+  const waBtn = document.getElementById('wa-toggle');
+  const waPopup = document.getElementById('wa-popup');
+  const waClose = document.getElementById('wa-popup-close');
+  const setWaOpen = (open, persist = false) => {
+    if (!waBtn || !waPopup) return;
+    waBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      waPopup.hidden = false;
+      requestAnimationFrame(() => waPopup.classList.add('is-open'));
+    } else {
+      waPopup.classList.remove('is-open');
+      setTimeout(() => { if (!waPopup.classList.contains('is-open')) waPopup.hidden = true; }, 280);
+      if (persist) try { sessionStorage.setItem('wa_popup_dismissed', '1'); } catch {}
+    }
+  };
+  waBtn?.addEventListener('click', () => setWaOpen(waPopup.hidden, !waPopup.hidden));
+  waClose?.addEventListener('click', () => setWaOpen(false, true));
+  document.addEventListener('click', (e) => {
+    if (waPopup && !waPopup.hidden && !waPopup.contains(e.target) && !waBtn?.contains(e.target)) {
+      setWaOpen(false, false);
     }
   });
+  try {
+    if (!sessionStorage.getItem('wa_popup_dismissed')) setTimeout(() => { if (waPopup?.hidden) setWaOpen(true); }, 6000);
+  } catch {}
 
   // Accessible FAQ accordion
   const triggers = document.querySelectorAll('.faq-trigger');

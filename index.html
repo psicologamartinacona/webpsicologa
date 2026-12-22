@@ -45,7 +45,8 @@
   <meta name="twitter:description" content="Atención psicológica presencial en Ciudad de Mendoza y terapia online para adolescentes, jóvenes y adultos. Mat. 6122.">
   <meta name="twitter:image" content="https://psicologamartinacona.com/assets/img/og-image.png">
 
-  <!-- Google Fonts (display=swap) -->
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -247,6 +248,8 @@
 </head>
 <body class="bg-canvas text-ink antialiased">
 
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <a href="#contenido-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-canvas">
     Saltar al contenido principal
   </a>
@@ -274,7 +277,7 @@
            aria-label="Solicitar turnos por WhatsApp con la Lic. Martina Cona"
            class="btn-outline inline-flex items-center gap-1.5 text-sm font-medium">
           <span>Turnos</span>
-          <span aria-hidden="true">→</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
           <span>WhatsApp</span>
         </a>
       </nav>
@@ -333,7 +336,7 @@
                    aria-label="Consultar disponibilidad por WhatsApp con la Lic. Martina Cona"
                    class="btn-primary inline-flex w-full items-center justify-center gap-2.5 text-[15px] font-medium sm:w-auto">
                   <span>Consultar disponibilidad</span>
-                  <span aria-hidden="true">↗</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
                 </a>
                 <span class="text-center text-xs font-medium tracking-wide text-ink-secondary sm:text-left">
                   Por WhatsApp · Respuesta directa
@@ -625,7 +628,7 @@
              aria-label="Agendar sesión por WhatsApp con la Lic. Martina Cona"
              class="btn-light inline-flex items-center justify-center gap-2.5 text-sm font-medium sm:text-base">
             <span>Agendar por WhatsApp</span>
-            <span aria-hidden="true">↗</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
           </a>
           <span class="text-xs text-canvas/65">
             Obras sociales y atención particular
@@ -674,26 +677,76 @@
         </div>
       </div>
 
-      <div class="border-t border-subtle pt-6 text-xs leading-relaxed text-ink-secondary">
-        <p>© 2026 Lic. Martina Cona — Psicóloga Mendoza. Todos los derechos reservados.</p>
-        <p class="mt-1.5 max-w-none">
-          Este sitio está diseñado para ofrecer información general y no constituye asesoramiento psicológico. Para consultas específicas, por favor contactame directamente. Este sitio no es un canal de emergencias; ante una urgencia, acudí a la guardia más cercana o comunicate con los servicios de emergencia locales.
-        </p>
+      <div class="flex flex-col gap-3 border-t border-subtle pt-6 text-xs leading-relaxed text-ink-secondary sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p>© 2026 Lic. Martina Cona — Psicóloga Mendoza. Todos los derechos reservados.</p>
+          <p class="mt-1.5 max-w-none">
+            Este sitio está diseñado para ofrecer información general y no constituye asesoramiento psicológico. Para consultas específicas, por favor contactame directamente. Este sitio no es un canal de emergencias; ante una urgencia, acudí a la guardia más cercana o comunicate con los servicios de emergencia locales.
+          </p>
+        </div>
+        <a href="#inicio" class="nav-link shrink-0 self-start text-xs font-medium text-ink sm:self-end">
+          Volver arriba ↑
+        </a>
       </div>
 
     </div>
   </footer>
 
-  <!-- Botón Flotante WhatsApp -->
-  <a href="https://wa.me/5492612729847?text=Hola%20Martina,%20vi%20tu%20web%20y%20quer%C3%ADa%20consultar%20por%20disponibilidad%20para%20sesiones."
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="Escribir por WhatsApp a la Lic. Martina Cona"
-     class="wa-float">
+  <!-- Mini popup de contacto por WhatsApp -->
+  <aside id="wa-popup"
+         class="wa-popup"
+         role="dialog"
+         aria-label="Mensaje rápido por WhatsApp"
+         hidden>
+    <div class="wa-popup-header">
+      <div class="flex items-center gap-2.5">
+        <span class="monogram-mark !h-8 !w-8 !rounded-md" aria-hidden="true">
+          <span class="m-mc !text-[12px]">MC</span>
+        </span>
+        <div class="leading-tight">
+          <p class="!m-0 font-serif text-[1rem] font-medium text-ink">Lic. Martina Cona</p>
+          <p class="wa-popup-status !m-0 text-[11px] text-ink-secondary">Disponible para consultas</p>
+        </div>
+      </div>
+      <button id="wa-popup-close"
+              type="button"
+              class="wa-popup-close"
+              aria-label="Cerrar mensaje de WhatsApp">
+        <i data-lucide="x" class="h-4 w-4" stroke-width="1.5"></i>
+      </button>
+    </div>
+
+    <div class="p-4">
+      <p class="wa-popup-bubble !max-w-none">
+        Hola, gracias por visitar este espacio. Si tenés dudas sobre horarios, obras sociales o cómo iniciar una primera sesión, escribime y te respondo personalmente.
+      </p>
+
+      <a href="https://wa.me/5492612729847?text=Hola%20Martina,%20vi%20tu%20web%20y%20quer%C3%ADa%20consultar%20por%20disponibilidad%20para%20sesiones."
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Iniciar conversación por WhatsApp con la Lic. Martina Cona"
+         class="btn-primary mt-3.5 inline-flex w-full items-center justify-center gap-2 !py-3 text-sm font-medium">
+        <span>Iniciar conversación</span>
+        <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <p class="!m-0 mt-2.5 text-center text-[11px] text-ink-secondary">
+        Respuesta directa · Presencial y online
+      </p>
+    </div>
+  </aside>
+
+  <!-- Botón Flotante WhatsApp (abre el mini popup) -->
+  <button id="wa-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="wa-popup"
+          aria-label="Abrir mensaje rápido para escribir por WhatsApp a la Lic. Martina Cona"
+          class="wa-float">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6 fill-current" aria-hidden="true">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm5.79 14.12c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/>
     </svg>
-  </a>
+  </button>
 
   <script defer src="js/main.js"></script>
 </body>
