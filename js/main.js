@@ -30,7 +30,7 @@
     if (e.key === 'Escape' && waPopup && !waPopup.hidden) { setWaOpen(false, true); waBtn?.focus(); }
   });
 
-  // Mini WhatsApp popup (auto-opens once after 6s unless dismissed)
+  // Mini WhatsApp popup (opens gently after 2s unless user explicitly closes it)
   const waBtn = document.getElementById('wa-toggle');
   const waPopup = document.getElementById('wa-popup');
   const waClose = document.getElementById('wa-popup-close');
@@ -39,23 +39,34 @@
     waBtn.setAttribute('aria-expanded', String(open));
     if (open) {
       waPopup.hidden = false;
-      requestAnimationFrame(() => waPopup.classList.add('is-open'));
+      void waPopup.offsetWidth;
+      waPopup.classList.add('is-open');
     } else {
       waPopup.classList.remove('is-open');
-      setTimeout(() => { if (!waPopup.classList.contains('is-open')) waPopup.hidden = true; }, 280);
-      if (persist) try { sessionStorage.setItem('wa_popup_dismissed', '1'); } catch {}
+      setTimeout(() => { if (!waPopup.classList.contains('is-open')) waPopup.hidden = true; }, 300);
+      if (persist) try { sessionStorage.setItem('wa_popup_closed_v2', '1'); } catch {}
     }
   };
-  waBtn?.addEventListener('click', () => setWaOpen(waPopup.hidden, !waPopup.hidden));
-  waClose?.addEventListener('click', () => setWaOpen(false, true));
+  waBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setWaOpen(waPopup.hidden, false);
+  });
+  waClose?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setWaOpen(false, true);
+  });
   document.addEventListener('click', (e) => {
     if (waPopup && !waPopup.hidden && !waPopup.contains(e.target) && !waBtn?.contains(e.target)) {
       setWaOpen(false, false);
     }
   });
   try {
-    if (!sessionStorage.getItem('wa_popup_dismissed')) setTimeout(() => { if (waPopup?.hidden) setWaOpen(true); }, 6000);
-  } catch {}
+    if (!sessionStorage.getItem('wa_popup_closed_v2')) {
+      setTimeout(() => { if (waPopup?.hidden) setWaOpen(true); }, 2000);
+    }
+  } catch {
+    setTimeout(() => { if (waPopup?.hidden) setWaOpen(true); }, 2000);
+  }
 
   // Accessible FAQ accordion
   const triggers = document.querySelectorAll('.faq-trigger');
