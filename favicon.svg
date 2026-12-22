@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LIC MC">
-  <rect width="64" height="64" rx="14" fill="#1A1A18"/>
-  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#FAF9F7" stroke-opacity="0.22" stroke-width="1"/>
-  <text x="32" y="21" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="500" letter-spacing="2.4" fill="#D4D0C8">LIC</text>
-  <text x="32" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="500" letter-spacing="0.5" fill="#FAF9F7">MC</text>
+  <rect width="64" height="64" rx="10" fill="#1A1A18"/>
+  <rect x="5" y="5" width="54" height="54" rx="6" fill="none" stroke="#FAF9F7" stroke-opacity="0.28" stroke-width="0.9"/>
+  <text x="32" y="21" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8" font-weight="500" letter-spacing="2.8" fill="#D4D0C8">LIC</text>
+  <line x1="21" y1="25.5" x2="43" y2="25.5" stroke="#FAF9F7" stroke-opacity="0.25" stroke-width="0.75"/>
+  <text x="32" y="48" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="400" letter-spacing="1.2" fill="#FAF9F7">MC</text>
 </svg>

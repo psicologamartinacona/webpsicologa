@@ -14,8 +14,8 @@
   --border-subtle: #E6E3DD;
   --border-hairline: #D4D0C8;
 
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -41,40 +41,44 @@ body {
   color: var(--bg-canvas);
 }
 
-/* Fluid editorial typography */
-h1, h2, h3, .font-serif {
+/* Fluid editorial typography — scoped with higher specificity so Tailwind CDN Preflight cannot reset it */
+body h1,
+body h2,
+body h3,
+.font-serif {
   font-family: var(--font-serif);
+  font-optical-sizing: auto;
 }
 
-h1 {
-  font-size: clamp(2.45rem, 5.4vw, 4.15rem);
-  line-height: 1.04;
+body main h1 {
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
+  line-height: 1.08;
   letter-spacing: -0.025em;
   font-weight: 400;
 }
 
-h2 {
-  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
-  line-height: 1.1;
+body main h2 {
+  font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+  line-height: 1.12;
   letter-spacing: -0.02em;
   font-weight: 400;
 }
 
-h3 {
-  font-size: clamp(1.35rem, 2vw, 1.6rem);
-  line-height: 1.2;
+body main h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.5rem);
+  line-height: 1.25;
   font-weight: 500;
 }
 
-p {
-  font-size: 1rem;
-  line-height: 1.7;
+body main p {
+  font-size: 1.02rem;
+  line-height: 1.68;
   max-width: 60ch;
 }
 
 @media (min-width: 768px) {
-  p {
-    font-size: 1.05rem;
+  body main p {
+    font-size: 1.08rem;
   }
 }
 
@@ -188,6 +192,8 @@ p {
   color: var(--bg-canvas);
   border-radius: 9999px;
   padding: 15px 30px;
+  white-space: nowrap;
+  flex-shrink: 0;
   box-shadow: 0 10px 26px -10px rgba(26, 26, 24, 0.34);
   transition: background-color 0.3s var(--ease-organic),
               transform 0.3s var(--ease-organic),
@@ -358,35 +364,59 @@ p {
   }
 }
 
-/* Monogram badge (header/footer subtle identity) */
+/* Sober editorial monogram mark (header/footer) */
 .monogram-mark {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background-color: var(--color-primary);
-  color: var(--bg-canvas);
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  border: 1px solid var(--text-primary);
+  background-color: transparent;
+  color: var(--text-primary);
   line-height: 1;
   flex-shrink: 0;
+  transition: background-color 0.3s var(--ease-organic),
+              color 0.3s var(--ease-organic);
 }
 
-.monogram-mark .m-lic {
-  font-family: var(--font-sans);
-  font-size: 6px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  color: var(--border-subtle);
-  margin-bottom: 1px;
+a:hover .monogram-mark {
+  background-color: var(--text-primary);
+  color: var(--bg-canvas);
 }
 
 .monogram-mark .m-mc {
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-wordmark .brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.brand-wordmark .brand-sub {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: 3px;
 }
 
 /* Focus visible accessibility */
