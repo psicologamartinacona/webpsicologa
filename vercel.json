@@ -1,19 +1,6 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.psicologamartinacona.com"
-        }
-      ],
-      "destination": "https://psicologamartinacona.com/:path*",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -24,7 +11,7 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self' https://psicologamartinacona.com https://www.psicologamartinacona.com; script-src 'self' https://psicologamartinacona.com https://www.psicologamartinacona.com; style-src 'self' 'unsafe-inline' https://psicologamartinacona.com https://www.psicologamartinacona.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://psicologamartinacona.com https://www.psicologamartinacona.com data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },
