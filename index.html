@@ -51,10 +51,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
   <!-- Tailwind compilado (cargado ANTES de styles.css) -->
-  <link rel="stylesheet" href="css/tailwind.css?v=1">
+  <link rel="stylesheet" href="css/tailwind.css?v=2">
 
   <!-- Estilos editoriales -->
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <link rel="stylesheet" href="css/styles.css?v=14">
 
   <!-- Schema JSON-LD: @graph SEO avanzado -->
   <script type="application/ld+json">
@@ -237,7 +237,7 @@
 
   <!-- Header Sticky -->
   <header class="site-header sticky top-0 z-40">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8 sm:py-4">
       <a href="#inicio" class="inline-flex items-center gap-3.5" aria-label="Inicio — Lic. Martina Cona">
         <span class="monogram-mark" aria-hidden="true">
           <span class="m-mc">MC</span>
@@ -263,29 +263,37 @@
 
       <button id="menu-toggle"
               type="button"
-              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline text-ink md:hidden"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-hairline text-ink md:hidden"
               aria-expanded="false"
               aria-controls="mobile-menu"
               aria-label="Abrir menú">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <svg class="menu-icon-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
           <line x1="4" y1="7" x2="20" y2="7"/>
           <line x1="4" y1="12" x2="20" y2="12"/>
           <line x1="4" y1="17" x2="20" y2="17"/>
         </svg>
+        <svg class="menu-icon-close h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
       </button>
     </div>
 
-    <div id="mobile-menu" class="mobile-menu border-t border-subtle bg-canvas px-5 pb-6 pt-3 md:hidden" hidden>
-      <nav class="flex flex-col gap-1" aria-label="Navegación móvil">
-        <a href="#acompanamiento" class="border-b border-subtle py-3 text-base text-ink">Consultas</a>
-        <a href="#enfoque" class="border-b border-subtle py-3 text-base text-ink">Enfoque</a>
-        <a href="#preguntas-frecuentes" class="border-b border-subtle py-3 text-base text-ink">Preguntas frecuentes</a>
+    <div id="mobile-menu" class="mobile-menu border-t border-subtle px-5 pb-7 pt-2 md:hidden" hidden>
+      <nav class="flex flex-col" aria-label="Navegación móvil">
+        <a href="#acompanamiento" class="border-b border-subtle py-3.5 text-base font-medium text-ink">Consultas</a>
+        <a href="#enfoque" class="border-b border-subtle py-3.5 text-base font-medium text-ink">Enfoque</a>
+        <a href="#modalidades" class="border-b border-subtle py-3.5 text-base font-medium text-ink">Presencial y online</a>
+        <a href="#preguntas-frecuentes" class="border-b border-subtle py-3.5 text-base font-medium text-ink">Preguntas frecuentes</a>
         <a href="https://wa.me/5492612729847?text=Hola%20Martina,%20vi%20tu%20web%20y%20quer%C3%ADa%20consultar%20por%20disponibilidad%20para%20sesiones."
            target="_blank"
            rel="noopener noreferrer"
            aria-label="Solicitar turnos por WhatsApp con la Lic. Martina Cona"
-           class="btn-primary mt-4 inline-flex items-center justify-center gap-2 text-sm font-medium">
-          <span>Turnos → WhatsApp</span>
+           class="btn-primary mt-5 inline-flex w-full items-center justify-center gap-2.5 text-sm font-medium">
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm5.79 14.12c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/>
+          </svg>
+          <span>Consultar por WhatsApp</span>
         </a>
       </nav>
     </div>
@@ -294,9 +302,9 @@
   <main id="contenido-principal">
 
     <!-- Hero -->
-    <section id="inicio" class="pb-20 pt-10 sm:pb-28 sm:pt-16 lg:pt-20">
+    <section id="inicio" class="pb-14 pt-8 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
-        <div class="grid items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
 
           <div class="lg:col-span-7">
             <p class="reveal text-xs font-medium uppercase tracking-[0.18em] text-ink-secondary">
@@ -324,12 +332,12 @@
               </a>
             </div>
 
-            <p class="reveal mt-12 border-t border-subtle pt-5 text-xs text-ink-secondary" style="--reveal-delay: 220ms">
+            <p class="reveal mt-8 border-t border-subtle pt-4 text-xs text-ink-secondary sm:mt-12 sm:pt-5" style="--reveal-delay: 220ms">
               Lic. en Psicología (Universidad del Aconcagua) · Obras sociales y particular
             </p>
           </div>
 
-          <figure class="mx-auto w-full max-w-[360px] sm:max-w-sm lg:col-span-5 lg:max-w-none">
+          <figure class="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
             <div class="frame-meta" aria-hidden="true">
               <span>01 — Mendoza, AR</span>
               <span>Mat. 6122</span>
@@ -355,7 +363,7 @@
     </section>
 
     <!-- ¿En qué te puedo acompañar? (Grilla editorial 2x2 con filetes) -->
-    <section id="acompanamiento" class="border-y border-subtle bg-alt py-20 sm:py-28">
+    <section id="acompanamiento" class="border-y border-subtle bg-alt py-14 sm:py-24 lg:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="max-w-2xl">
           <h2 class="reveal text-ink">
@@ -399,7 +407,7 @@
     </section>
 
     <!-- Sobre mí / Mi enfoque -->
-    <section id="enfoque" class="py-20 sm:py-28">
+    <section id="enfoque" class="py-14 sm:py-24 lg:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
 
@@ -451,7 +459,7 @@
     </section>
 
     <!-- Modalidades y cómo empezamos (banda editorial unificada) -->
-    <section id="modalidades" class="border-y border-subtle bg-alt py-20 sm:py-28">
+    <section id="modalidades" class="border-y border-subtle bg-alt py-14 sm:py-24 lg:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="modality-grid grid gap-12 md:grid-cols-2 md:gap-0">
           <div class="reveal modality-cell md:pr-14">
@@ -486,7 +494,7 @@
     </section>
 
     <!-- Preguntas frecuentes -->
-    <section id="preguntas-frecuentes" class="py-16 sm:py-24 lg:py-28">
+    <section id="preguntas-frecuentes" class="py-14 sm:py-24 lg:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
 
@@ -502,7 +510,7 @@
           <div class="reveal border-t border-hairline lg:col-span-8" style="--reveal-delay: 100ms">
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
-                <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿Trabajás con obras sociales o prepagas?</span>
+                <span class="font-serif text-[1.22rem] font-medium leading-snug sm:text-[1.5rem]">¿Trabajás con obras sociales o prepagas?</span>
                 <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-1" class="faq-panel" data-open="false">
@@ -516,7 +524,7 @@
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
-                <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿Cómo sé si es buen momento para empezar terapia?</span>
+                <span class="font-serif text-[1.22rem] font-medium leading-snug sm:text-[1.5rem]">¿Cómo sé si es buen momento para empezar terapia?</span>
                 <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-2" class="faq-panel" data-open="false">
@@ -530,7 +538,7 @@
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
-                <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿A quiénes acompañás?</span>
+                <span class="font-serif text-[1.22rem] font-medium leading-snug sm:text-[1.5rem]">¿A quiénes acompañás?</span>
                 <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-3" class="faq-panel" data-open="false">
@@ -544,7 +552,7 @@
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
-                <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿Qué diferencia hay entre la atención presencial y la terapia online?</span>
+                <span class="font-serif text-[1.22rem] font-medium leading-snug sm:text-[1.5rem]">¿Qué diferencia hay entre la atención presencial y la terapia online?</span>
                 <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-4" class="faq-panel" data-open="false">
@@ -558,7 +566,7 @@
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
-                <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿Cómo coordino una primera sesión y cuánto dura?</span>
+                <span class="font-serif text-[1.22rem] font-medium leading-snug sm:text-[1.5rem]">¿Cómo coordino una primera sesión y cuánto dura?</span>
                 <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-5" class="faq-panel" data-open="false">
@@ -576,7 +584,7 @@
     </section>
 
     <!-- Cierre editorial en contraste profundo -->
-    <section id="contacto" class="closing-band bg-dark py-20 text-canvas sm:py-24">
+    <section id="contacto" class="closing-band bg-dark py-16 text-canvas sm:py-24">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-xl">
@@ -592,8 +600,11 @@
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Agendar sesión por WhatsApp con la Lic. Martina Cona"
-               class="btn-light inline-flex w-full items-center justify-center text-sm font-medium sm:w-auto">
-              Escribir por WhatsApp
+               class="btn-light inline-flex w-full items-center justify-center gap-2.5 text-sm font-medium sm:w-auto">
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm5.79 14.12c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/>
+              </svg>
+              <span>Escribir por WhatsApp</span>
             </a>
           </div>
         </div>

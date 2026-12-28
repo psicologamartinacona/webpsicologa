@@ -70,16 +70,16 @@ body h3,
 }
 
 body main h1 {
-  font-size: clamp(2.55rem, 5vw, 4.25rem);
-  line-height: 1.06;
+  font-size: clamp(2.15rem, 6.4vw, 4.25rem);
+  line-height: 1.08;
   letter-spacing: -0.025em;
   font-weight: 400;
   text-wrap: balance;
 }
 
 body main h2 {
-  font-size: clamp(1.9rem, 3.1vw, 2.65rem);
-  line-height: 1.14;
+  font-size: clamp(1.7rem, 4.8vw, 2.65rem);
+  line-height: 1.15;
   letter-spacing: -0.02em;
   font-weight: 400;
   text-wrap: balance;
@@ -473,15 +473,23 @@ body main p {
 
 .faq-trigger {
   width: 100%;
+  min-height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.45rem 0;
+  gap: 1.25rem;
+  padding: 1.2rem 0;
   text-align: left;
   background: transparent;
   color: var(--text-primary);
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .faq-trigger {
+    gap: 1.5rem;
+    padding: 1.45rem 0;
+  }
 }
 
 .faq-trigger > span {
@@ -609,26 +617,28 @@ a:hover .monogram-mark {
   transform: translateY(-2px);
 }
 
-/* Mini WhatsApp popup card — Liquid Glass effect */
+/* Mini WhatsApp popup card — Liquid Glass effect (mobile-centered with safe margins) */
 .wa-popup {
   position: fixed;
-  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  left: max(16px, env(safe-area-inset-left, 0px));
+  margin-left: auto;
   z-index: 50;
-  width: min(322px, calc(100vw - 40px));
+  max-width: 340px;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.8) 0%,
-    rgba(250, 249, 247, 0.66) 55%,
-    rgba(242, 239, 234, 0.72) 100%
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(250, 249, 247, 0.72) 55%,
+    rgba(242, 239, 234, 0.78) 100%
   );
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.76);
   border-radius: 18px;
   box-shadow:
-    0 22px 44px -18px rgba(24, 24, 22, 0.22),
-    0 2px 10px rgba(24, 24, 22, 0.05),
+    0 22px 44px -18px rgba(24, 24, 22, 0.24),
+    0 2px 10px rgba(24, 24, 22, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
     inset 0 -1px 0 rgba(24, 24, 22, 0.06);
   overflow: hidden;
@@ -638,6 +648,14 @@ a:hover .monogram-mark {
   pointer-events: none;
   transition: opacity 0.28s var(--ease-editorial),
               transform 0.28s var(--ease-editorial);
+}
+
+@media (min-width: 640px) {
+  .wa-popup {
+    left: auto;
+    right: calc(20px + env(safe-area-inset-right, 0px));
+    width: 324px;
+  }
 }
 
 .wa-popup.is-open {
@@ -708,8 +726,28 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* Mobile menu drawer polish */
+.mobile-menu {
+  background-color: rgba(250, 249, 247, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 40px -24px rgba(24, 24, 22, 0.2);
+}
+
 .mobile-menu[hidden] {
   display: none;
+}
+
+.menu-icon-close {
+  display: none;
+}
+
+#menu-toggle[aria-expanded='true'] .menu-icon-open {
+  display: none;
+}
+
+#menu-toggle[aria-expanded='true'] .menu-icon-close {
+  display: block;
 }
 
 /* Reduced motion */
