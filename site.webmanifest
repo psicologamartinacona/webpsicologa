@@ -1,0 +1,21 @@
+{
+  "name": "Lic. Martina Cona — Psicóloga Psicoanalista",
+  "short_name": "Lic. Martina Cona",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FAF9F7",
+  "theme_color": "#FAF9F7",
+  "lang": "es-AR",
+  "icons": [
+    {
+      "src": "/assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-mc.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

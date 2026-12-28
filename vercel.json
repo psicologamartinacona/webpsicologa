@@ -1,4 +1,19 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.psicologamartinacona.com"
+        }
+      ],
+      "destination": "https://psicologamartinacona.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -14,7 +29,7 @@
       ]
     },
     {
-      "source": "/(index\\.html)?",
+      "source": "/(|index\\.html|terapia-online|ansiedad-y-duelos)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
