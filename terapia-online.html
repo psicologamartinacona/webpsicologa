@@ -53,53 +53,77 @@
   <!-- JSON-LD -->
   <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@graph": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://psicologamartinacona.com/terapia-online#webpage",
+      "url": "https://psicologamartinacona.com/terapia-online",
+      "name": "Terapia Online en Argentina y Mendoza | Lic. Martina Cona",
+      "inLanguage": "es-AR",
+      "dateModified": "2026-12-28",
+      "isPartOf": {
+        "@id": "https://psicologamartinacona.com/#website"
+      },
+      "about": {
+        "@id": "https://psicologamartinacona.com/#psychologist"
+      },
+      "author": {
+        "@id": "https://psicologamartinacona.com/#psychologist"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebPage",
-          "@id": "https://psicologamartinacona.com/terapia-online#webpage",
-          "url": "https://psicologamartinacona.com/terapia-online",
-          "name": "Terapia Online en Argentina y Mendoza | Lic. Martina Cona",
-          "inLanguage": "es-AR",
-          "dateModified": "2026-12-28"
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://psicologamartinacona.com/"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://psicologamartinacona.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Terapia Online", "item": "https://psicologamartinacona.com/terapia-online" }
-          ]
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Terapia Online",
+          "item": "https://psicologamartinacona.com/terapia-online"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Terapia psicológica y psicoanálisis online",
+      "provider": {
+        "@id": "https://psicologamartinacona.com/#psychologist"
+      },
+      "areaServed": [
+        "Mendoza",
+        "Argentina"
+      ],
+      "serviceType": "Psicoterapia online por videollamada"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿La terapia online tiene la misma confidencialidad que la presencial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Las sesiones online se sostienen bajo el mismo encuadre clínico y secreto profesional (Mat. 6122). Solo necesitás un espacio privado y una conexión estable a internet."
+          }
         },
         {
-          "@type": "Service",
-          "name": "Terapia psicológica y psicoanálisis online",
-          "provider": { "@id": "https://psicologamartinacona.com/#psychologist" },
-          "areaServed": ["Mendoza", "Argentina"],
-          "serviceType": "Psicoterapia online por videollamada"
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "¿La terapia online tiene la misma confidencialidad que la presencial?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sí. Las sesiones online se sostienen bajo el mismo encuadre clínico y secreto profesional (Mat. 6122). Solo necesitás un espacio privado y una conexión estable a internet."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "¿Qué horarios hay disponibles para turnos virtuales?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Los turnos virtuales se coordinan de lunes a viernes, de 8:00 a 20:00 hs (hora argentina), según disponibilidad de agenda."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "¿Qué horarios hay disponibles para turnos virtuales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los turnos virtuales se coordinan de lunes a viernes, de 8:00 a 20:00 hs (hora argentina), según disponibilidad de agenda."
+          }
         }
       ]
     }
+  ]
+}
   </script>
 </head>
 <body class="bg-canvas text-ink antialiased">
