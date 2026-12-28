@@ -16,6 +16,7 @@
   <link rel="canonical" href="https://psicologamartinacona.com/">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
   <link rel="alternate" hreflang="es-AR" href="https://psicologamartinacona.com/">
+  <link rel="alternate" hreflang="it" href="https://psicologamartinacona.com/it">
   <link rel="alternate" hreflang="x-default" href="https://psicologamartinacona.com/">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" href="assets/img/martina-cona.webp?v=2" type="image/webp">
@@ -42,6 +43,7 @@
   <meta property="og:url" content="https://psicologamartinacona.com/">
   <meta property="og:site_name" content="Lic. Martina Cona — Psicóloga Psicoanalista">
   <meta property="og:locale" content="es_AR">
+  <meta property="og:locale:alternate" content="it_IT">
   <meta property="og:image" content="https://psicologamartinacona.com/assets/img/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -121,11 +123,11 @@
             "@type": "ContactPoint",
             "telephone": "+5492612729847",
             "contactType": "customer service",
-            "availableLanguage": ["es", "es-AR"]
+            "availableLanguage": ["es", "es-AR", "it"]
           },
           "medicalSpecialty": "Psychotherapy",
-          "description": "Lic. Martina Cona, psicóloga psicoanalista en Ciudad de Mendoza (Mat. 6122). Psicoanálisis y atención psicológica presencial en Mendoza y terapia online para adolescentes, jóvenes y adultos.",
-          "knowsLanguage": "es-AR",
+          "description": "Lic. Martina Cona, psicóloga psicoanalista en Ciudad de Mendoza (Mat. 6122). Psicoanálisis y atención psicológica presencial en Mendoza y terapia online para adolescentes, jóvenes y adultos en español e italiano.",
+          "knowsLanguage": ["es-AR", "it"],
           "knowsAbout": [
             "Psicoanálisis",
             "Psicología clínica",
@@ -305,10 +307,11 @@
         </span>
       </a>
 
-      <nav class="hidden items-center md:flex md:gap-5 lg:gap-9" aria-label="Navegación principal">
+      <nav class="hidden items-center md:flex md:gap-5 lg:gap-8" aria-label="Navegación principal">
         <a href="#acompanamiento" class="nav-link whitespace-nowrap text-sm font-medium">Consultas</a>
         <a href="#enfoque" class="nav-link whitespace-nowrap text-sm font-medium">Enfoque</a>
         <a href="#preguntas-frecuentes" class="nav-link whitespace-nowrap text-sm font-medium">Preguntas frecuentes</a>
+        <a href="/it" lang="it" class="nav-link whitespace-nowrap text-xs font-medium uppercase tracking-[0.14em]" aria-label="Versione in Italiano">IT</a>
         <a href="https://wa.me/5492612729847?text=Hola%20Martina,%20vi%20tu%20web%20y%20quer%C3%ADa%20consultar%20por%20disponibilidad%20para%20sesiones."
            target="_blank"
            rel="noopener noreferrer"
@@ -318,22 +321,25 @@
         </a>
       </nav>
 
-      <button id="menu-toggle"
-              type="button"
-              class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-hairline text-ink md:hidden"
-              aria-expanded="false"
-              aria-controls="mobile-menu"
-              aria-label="Abrir menú">
-        <svg class="menu-icon-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-          <line x1="4" y1="7" x2="20" y2="7"/>
-          <line x1="4" y1="12" x2="20" y2="12"/>
-          <line x1="4" y1="17" x2="20" y2="17"/>
-        </svg>
-        <svg class="menu-icon-close h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
+      <div class="flex items-center gap-3 md:hidden">
+        <a href="/it" lang="it" class="text-xs font-medium uppercase tracking-[0.14em] text-ink-secondary" aria-label="Versione in Italiano">IT</a>
+        <button id="menu-toggle"
+                type="button"
+                class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-hairline text-ink"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Abrir menú">
+          <svg class="menu-icon-open h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg class="menu-icon-close h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div id="mobile-menu" class="mobile-menu border-t border-subtle px-5 pb-7 pt-2 md:hidden" hidden>
@@ -702,6 +708,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-secondary md:col-span-3 md:flex-col md:items-end">
+          <a href="/it" lang="it" class="nav-link">Italiano (IT)</a>
           <a href="/guias" class="nav-link">Guías y temas</a>
           <a href="/terapia-online" class="nav-link">Terapia online</a>
           <a href="/ansiedad-y-duelos" class="nav-link">Ansiedad y duelos</a>
