@@ -67,14 +67,41 @@
       const expanded = btn.getAttribute('aria-expanded') === 'true';
       triggers.forEach((other) => {
         other.setAttribute('aria-expanded', 'false');
+        other.closest('.faq-item')?.classList.remove('is-open-item');
         document.getElementById(other.getAttribute('aria-controls'))?.setAttribute('data-open', 'false');
       });
       if (!expanded) {
         btn.setAttribute('aria-expanded', 'true');
+        btn.closest('.faq-item')?.classList.add('is-open-item');
         document.getElementById(btn.getAttribute('aria-controls'))?.setAttribute('data-open', 'true');
       }
     });
   });
+
+  // Scrollspy active nav link
+  const navLinks = [...document.querySelectorAll('header nav a[href^="#"]')];
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length) {
+    const navObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach((sec) => navObs.observe(sec));
+  }
+
+  // Subtle studio pointer spotlight on 2x2 grid cells and closing band (desktop hover only)
+  if (window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.editorial-grid-cell, .closing-band').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    });
+  }
 
   // Scroll reveal with stagger (respects reduced motion)
   const items = document.querySelectorAll('.reveal');
