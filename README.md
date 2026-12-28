@@ -1,17 +1,19 @@
-# Lic. Martina Cona — Landing Page
+# Lic. Martina Cona — Sitio Web
 
-Sitio estático ultraliviano (HTML5, CSS, Vanilla JS) para **Lic. Martina Cona**, Psicóloga Psicoanalista en Ciudad de Mendoza (Mat. 6122).
+Sitio estático de producción (HTML5, Tailwind CSS compilado, Vanilla JS, cero CDNs de JS externos) para **Lic. Martina Cona**, Psicóloga Psicoanalista en Ciudad de Mendoza (Mat. 6122).
 
-## Estructura
-- `index.html` — Semántica HTML5, SEO técnico local, Open Graph, Twitter Card y JSON-LD (`@graph`).
-- `css/styles.css` — Design system monocromo cálido, tipografía fluida (`Fraunces` + `Plus Jakarta Sans`), animaciones orgánicas y soporte `safe-area` para iPhone.
-- `js/main.js` — Interactividad accesible (< 60 líneas): scroll reveal, acordeón FAQ, header sticky y menú mobile (con tecla `Escape`).
-- `favicon-mc.svg`, `favicon.svg`, `favicon.ico` — Set completo de favicons `LIC / MC`.
-- `assets/img/` — Imágenes (`og-image.png`, `favicon-32x32.png`, `apple-touch-icon.png` y placeholders SVG).
-- `vercel.json` — Encabezados de seguridad (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`).
-- `robots.txt` y `sitemap.xml` — Configuración de indexación para `https://psicologamartinacona.com/`.
+## Arquitectura SEO (22 páginas + 404)
+- **Principal:** `index.html` (`/`)
+- **Temáticas (11):** `psicologa-mendoza`, `psicoanalista-mendoza`, `terapia-online`, `terapia-para-adultos`, `terapia-para-adolescentes`, `ansiedad-y-duelos`, `ataques-de-panico-y-ansiedad`, `estres-laboral-burnout`, `terapia-de-pareja-vinculos`, `autoestima-y-autoconocimiento`, `crisis-vitales-cambios`, `primera-consulta-psicologica`, `obras-sociales-y-particular`.
+- **Zonas cercanas del Gran Mendoza (8):** `psicologa-godoy-cruz`, `psicologa-guaymallen`, `psicologa-las-heras`, `psicologa-lujan-de-cuyo`, `psicologa-maipu`, `psicologa-sexta-seccion-mendoza`, `psicologa-quinta-seccion-mendoza`, `psicologa-chacras-de-coria`.
+- **Error:** `404.html` (estilizada en la misma paleta monocroma).
 
-## Pendientes para publicar con activos reales
-1. Subir `assets/img/martina-cona.webp` (`4:5`) y `assets/img/consultorio.webp` (`4:3`) y reemplazar los dos `src` señalados con comentarios en `index.html`.
-2. Agregar el enlace real de Instagram y la ficha de Google Business cuando estén confirmados.
-3. En Vercel (`Settings → Domains`), verificar que el dominio raíz `psicologamartinacona.com` y `www.psicologamartinacona.com` resuelvan correctamente con redirección 308 a una única versión principal.
+## Archivos clave
+- `css/tailwind.css` (compilado y minificado, cargado **antes** de `css/styles.css`).
+- `css/styles.css` (design system `Newsreader` + `Inter`, hover editorial, Liquid Glass popup, `safe-area` para iPhone).
+- `js/main.js` (menú mobile, popup WhatsApp solo al clic, acordeón FAQ, scrollspy preciso y tracking sin cookies).
+- `vercel.json` (`cleanUrls`, redirección `308` `www` → sin `www`, `Content-Security-Policy` activa y `Cache-Control`).
+- `sitemap.xml` (22 URLs canónicas), `robots.txt` y `site.webmanifest`.
+
+## Medición sin cookies (opcional)
+`js/main.js` ya envía eventos `whatsapp_click` con la ruta de la página (sin cookies ni datos de salud) si activás **Vercel Web Analytics** o **Plausible** desde tu panel.

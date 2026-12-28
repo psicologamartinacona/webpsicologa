@@ -113,6 +113,15 @@
     items.forEach((el) => el.classList.add('is-visible'));
   }
 
+  // Privacy-first, cookie-free WhatsApp click tracking (works if Vercel Analytics or Plausible is enabled)
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const data = { page: window.location.pathname || '/' };
+      window.va?.('event', { name: 'whatsapp_click', data });
+      window.plausible?.('WhatsApp Click', { props: data });
+    });
+  });
+
   // Subtle studio pointer spotlight on 2x2 grid cells and closing band (desktop hover only)
   if (window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('.editorial-grid-cell, .closing-band').forEach((el) => {

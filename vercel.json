@@ -35,13 +35,13 @@
           "value": "camera=(), microphone=(), geolocation=()"
         },
         {
-          "key": "Content-Security-Policy-Report-Only",
+          "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },
     {
-      "source": "/(|index\\.html|terapia-online|ansiedad-y-duelos|psicologa-mendoza|psicoanalista-mendoza|terapia-para-adultos|terapia-para-adolescentes|estres-laboral-burnout|terapia-de-pareja-vinculos|autoestima-y-autoconocimiento|crisis-vitales-cambios|obras-sociales-y-particular)",
+      "source": "/(|index\\.html|ansiedad-social-y-timidez|ansiedad-y-duelos|ataques-de-panico-y-ansiedad|autoestima-y-autoconocimiento|como-saber-si-necesito-terapia|crisis-vitales-cambios|cuanto-sale-una-sesion-de-psicologia|dependencia-emocional-vinculos|duelo-por-separacion-o-ruptura|estres-academico-y-universitario|estres-laboral-burnout|insomnio-y-ansiedad-nocturna|miedo-a-tomar-decisiones|obras-sociales-y-particular|poner-limites-sin-culpa|primera-consulta-psicologica|psicoanalista-mendoza|psicologa-chacras-de-coria|psicologa-godoy-cruz|psicologa-guaymallen|psicologa-las-heras|psicologa-lujan-de-cuyo|psicologa-maipu|psicologa-mendoza|psicologa-quinta-seccion-mendoza|psicologa-sexta-seccion-mendoza|terapia-de-pareja-vinculos|terapia-online|terapia-para-adolescentes|terapia-para-adultos|tristeza-y-desanimo)",
       "headers": [
         {
           "key": "Cache-Control",
