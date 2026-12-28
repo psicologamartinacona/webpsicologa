@@ -18,44 +18,20 @@
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=()"
-        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
-        }
-      ]
-    },
-    {
-      "source": "/(|index\\.html|agotamiento-mental-y-fatiga|angustia-y-llanto-frecuente|ansiedad-social-y-timidez|ansiedad-y-duelos|ataques-de-panico-y-ansiedad|autoestima-y-autoconocimiento|celos-y-desconfianza-en-pareja|como-saber-si-necesito-terapia|crisis-vitales-cambios|cuanto-sale-una-sesion-de-psicologia|dependencia-emocional-vinculos|duelo-por-fallecimiento|duelo-por-separacion-o-ruptura|estres-academico-y-universitario|estres-laboral-burnout|insomnio-y-ansiedad-nocturna|miedo-a-tomar-decisiones|obras-sociales-y-particular|poner-limites-sin-culpa|primera-consulta-psicologica|procrastinacion-y-autoexigencia|psicoanalista-mendoza|psicologa-chacras-de-coria|psicologa-godoy-cruz|psicologa-guaymallen|psicologa-las-heras|psicologa-lujan-de-cuyo|psicologa-maipu|psicologa-mendoza|psicologa-quinta-seccion-mendoza|psicologa-sexta-seccion-mendoza|terapia-de-pareja-vinculos|terapia-online|terapia-para-adolescentes|terapia-para-adultos|terapia-para-emigrantes-argentinos|tristeza-y-desanimo)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     }
   ]
