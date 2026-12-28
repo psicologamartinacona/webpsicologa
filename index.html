@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN + Paleta -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -59,22 +59,23 @@
         extend: {
           colors: {
             canvas: '#FAF9F7',
-            alt: '#F3F1ED',
+            alt: '#F2EFEA',
+            dark: '#181816',
             card: '#FFFFFF',
             primary: {
               DEFAULT: '#181816',
-              hover: '#2E2E2B'
+              hover: '#2E2E2A'
             },
-            accent: '#5C5A55',
+            accent: '#57544E',
             ink: {
               DEFAULT: '#181816',
-              secondary: '#54524D'
+              secondary: '#57544E'
             },
-            subtle: '#E7E4DE',
-            hairline: '#D7D3CB'
+            subtle: '#E6E2DA',
+            hairline: '#D4CFC5'
           },
           fontFamily: {
-            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
           }
         }
@@ -83,7 +84,7 @@
   </script>
 
   <!-- Estilos editoriales -->
-  <link rel="stylesheet" href="css/styles.css?v=8">
+  <link rel="stylesheet" href="css/styles.css?v=9">
 
   <!-- Lucide Icons CDN -->
   <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
@@ -322,42 +323,42 @@
   <main id="contenido-principal">
 
     <!-- Hero -->
-    <section id="inicio" class="pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pt-20">
+    <section id="inicio" class="pb-20 pt-10 sm:pb-28 sm:pt-16 lg:pt-20">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="grid items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
 
           <div class="lg:col-span-7">
-            <p class="reveal text-xs font-medium uppercase tracking-[0.16em] text-ink-secondary">
+            <p class="reveal text-xs font-medium uppercase tracking-[0.18em] text-ink-secondary">
               Ciudad de Mendoza · Mat. 6122
             </p>
 
             <h1 class="reveal mt-5 text-ink" style="--reveal-delay: 60ms">
-              Psicóloga psicoanalista en Mendoza.
+              Psicóloga psicoanalista en Ciudad de Mendoza.
             </h1>
 
             <p class="reveal mt-6 text-ink-secondary" style="--reveal-delay: 120ms">
-              Atención clínica presencial en Ciudad de Mendoza y sesiones online para adolescentes, jóvenes y adultos. Un espacio reservado para acompañar lo que se presenta en la cotidianidad y sostener proyectos propios.
+              Atención clínica presencial y modalidad online para adolescentes, jóvenes y adultos. Un espacio confidencial para acompañar lo que se presenta en la cotidianidad y sostener proyectos propios.
             </p>
 
-            <div class="reveal mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5" style="--reveal-delay: 180ms">
+            <div class="reveal mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-7" style="--reveal-delay: 180ms">
               <a href="https://wa.me/5492612729847?text=Hola%20Martina,%20vi%20tu%20web%20y%20quer%C3%ADa%20consultar%20por%20disponibilidad%20para%20sesiones."
                  target="_blank"
                  rel="noopener noreferrer"
                  aria-label="Consultar disponibilidad por WhatsApp con la Lic. Martina Cona"
                  class="btn-primary inline-flex w-full items-center justify-center text-sm font-medium sm:w-auto">
-                Consultar disponibilidad por WhatsApp
+                Consultar por WhatsApp
               </a>
-              <span class="text-center text-xs text-ink-secondary sm:text-left">
-                Obras sociales y particular
-              </span>
+              <a href="#enfoque" class="text-link self-center text-sm font-medium sm:self-auto">
+                Conocer el enfoque
+              </a>
             </div>
 
-            <p class="reveal mt-10 border-t border-subtle pt-5 text-xs text-ink-secondary" style="--reveal-delay: 220ms">
-              Lic. en Psicología · Universidad del Aconcagua · Atención presencial y online
+            <p class="reveal mt-12 border-t border-subtle pt-5 text-xs text-ink-secondary" style="--reveal-delay: 220ms">
+              Lic. en Psicología (Universidad del Aconcagua) · Obras sociales y particular
             </p>
           </div>
 
-          <figure class="mx-auto w-full max-w-[340px] sm:max-w-sm lg:col-span-5 lg:max-w-none">
+          <figure class="mx-auto w-full max-w-[360px] sm:max-w-sm lg:col-span-5 lg:max-w-none">
             <div class="editorial-frame aspect-[4/5] w-full">
               <img src="assets/img/martina-cona.webp?v=2"
                    alt="Lic. Martina Cona, psicóloga psicoanalista en Mendoza"
@@ -368,8 +369,9 @@
                    fetchpriority="high"
                    decoding="async">
             </div>
-            <figcaption class="mt-3 text-xs text-ink-secondary">
-              Lic. Martina Cona · Mat. 6122
+            <figcaption class="mt-3.5 flex items-center justify-between text-xs text-ink-secondary">
+              <span>Lic. Martina Cona</span>
+              <span>Mat. 6122</span>
             </figcaption>
           </figure>
 
@@ -377,66 +379,52 @@
       </div>
     </section>
 
-    <!-- ¿En qué te puedo acompañar? -->
-    <section id="acompanamiento" class="border-t border-hairline py-16 sm:py-24 lg:py-28">
+    <!-- ¿En qué te puedo acompañar? (Grilla editorial 2x2 con filetes) -->
+    <section id="acompanamiento" class="border-y border-subtle bg-alt py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
-        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="max-w-2xl">
+          <h2 class="reveal text-ink">
+            ¿En qué te puedo acompañar?
+          </h2>
+          <p class="reveal mt-4 text-ink-secondary" style="--reveal-delay: 70ms">
+            Cada proceso es singular. Estos son algunos de los motivos más frecuentes por los que se inicia un espacio de análisis:
+          </p>
+        </div>
 
-          <div class="lg:col-span-5">
-            <div class="lg:sticky lg:top-28">
-              <h2 class="reveal text-ink">
-                ¿En qué te puedo acompañar?
-              </h2>
-              <p class="reveal mt-5 text-ink-secondary" style="--reveal-delay: 80ms">
-                Cada proceso es singular. Estos son algunos de los motivos más frecuentes por los que se inicia un espacio de análisis:
-              </p>
-            </div>
-          </div>
+        <div class="editorial-grid mt-12">
+          <article class="reveal editorial-grid-cell" style="--reveal-delay: 0ms">
+            <h3 class="text-ink">Ansiedad, angustia y estrés laboral</h3>
+            <p class="mt-2.5 text-ink-secondary">
+              Cuando las exigencias de la cotidianidad desbordan, cuesta frenar o se instala un malestar difícil de atravesar en soledad.
+            </p>
+          </article>
 
-          <div class="border-t border-hairline lg:col-span-7">
-            <article class="reveal topic-row py-7 sm:py-8" style="--reveal-delay: 0ms">
-              <div class="topic-row-inner px-2 sm:px-4">
-                <h3 class="text-ink">Ansiedad, angustia y estrés laboral</h3>
-                <p class="mt-2 text-ink-secondary">
-                  Cuando las exigencias de la cotidianidad desbordan, cuesta frenar o se instala un malestar difícil de atravesar en soledad.
-                </p>
-              </div>
-            </article>
+          <article class="reveal editorial-grid-cell" style="--reveal-delay: 80ms">
+            <h3 class="text-ink">Duelos y crisis vitales</h3>
+            <p class="mt-2.5 text-ink-secondary">
+              Acompañamiento clínico para atravesar pérdidas, transiciones y etapas de incertidumbre, dando lugar a un tiempo de elaboración propio.
+            </p>
+          </article>
 
-            <article class="reveal topic-row py-7 sm:py-8" style="--reveal-delay: 80ms">
-              <div class="topic-row-inner px-2 sm:px-4">
-                <h3 class="text-ink">Duelos y crisis vitales</h3>
-                <p class="mt-2 text-ink-secondary">
-                  Acompañamiento clínico para atravesar pérdidas, transiciones y etapas de incertidumbre, dando lugar a un tiempo de elaboración propio.
-                </p>
-              </div>
-            </article>
+          <article class="reveal editorial-grid-cell" style="--reveal-delay: 140ms">
+            <h3 class="text-ink">Vínculos, pareja y familia</h3>
+            <p class="mt-2.5 text-ink-secondary">
+              Espacio para trabajar conflictos afectivos, comunicación y dinámicas que se repiten, buscando construir vínculos más amenos.
+            </p>
+          </article>
 
-            <article class="reveal topic-row py-7 sm:py-8" style="--reveal-delay: 160ms">
-              <div class="topic-row-inner px-2 sm:px-4">
-                <h3 class="text-ink">Vínculos, pareja y familia</h3>
-                <p class="mt-2 text-ink-secondary">
-                  Espacio para trabajar conflictos afectivos, comunicación y dinámicas que se repiten, buscando construir vínculos más amenos.
-                </p>
-              </div>
-            </article>
-
-            <article class="reveal topic-row py-7 sm:py-8" style="--reveal-delay: 240ms">
-              <div class="topic-row-inner px-2 sm:px-4">
-                <h3 class="text-ink">Motivación, iniciativa y proyectos</h3>
-                <p class="mt-2 text-ink-secondary">
-                  Cuando aparece el desánimo o cuesta encontrar iniciativa para sostener proyectos a corto y largo plazo, recuperando una posición más implicada.
-                </p>
-              </div>
-            </article>
-          </div>
-
+          <article class="reveal editorial-grid-cell" style="--reveal-delay: 200ms">
+            <h3 class="text-ink">Motivación, iniciativa y proyectos</h3>
+            <p class="mt-2.5 text-ink-secondary">
+              Cuando aparece el desánimo o cuesta encontrar iniciativa para sostener proyectos a corto y largo plazo, recuperando una posición más implicada.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Sobre mí / Mi enfoque -->
-    <section id="enfoque" class="border-t border-hairline py-16 sm:py-24 lg:py-28">
+    <section id="enfoque" class="py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
 
@@ -450,7 +438,7 @@
                    loading="lazy"
                    decoding="async">
             </div>
-            <figcaption class="mt-3 text-xs text-ink-secondary">
+            <figcaption class="mt-3.5 text-xs text-ink-secondary">
               Consultorio privado en Ciudad de Mendoza.
             </figcaption>
           </figure>
@@ -459,14 +447,14 @@
             <h2 class="reveal text-ink">
               Sobre mí: un espacio más allá del síntoma
             </h2>
-            <p class="reveal mt-6 text-ink-secondary" style="--reveal-delay: 80ms">
+            <p class="reveal mt-6 text-ink-secondary" style="--reveal-delay: 70ms">
               Soy Martina Cona, Lic. en Psicología (Mat. 6122) y psicóloga psicoanalista egresada de la Universidad del Aconcagua.
             </p>
-            <p class="reveal mt-4 text-ink-secondary" style="--reveal-delay: 140ms">
+            <p class="reveal mt-4 text-ink-secondary" style="--reveal-delay: 130ms">
               Mi trabajo clínico busca ir más allá del alivio puntual del síntoma: propiciar el despliegue del deseo y el enlace con aquello que te resulta significativo, favoreciendo una posición más vital y subjetivamente implicada en tus proyectos y en la cotidianidad.
             </p>
 
-            <div class="reveal mt-8 flex flex-wrap items-center gap-5" style="--reveal-delay: 200ms">
+            <div class="reveal mt-8" style="--reveal-delay: 190ms">
               <a href="https://www.linkedin.com/in/martina-cona-223a98232/"
                  target="_blank"
                  rel="noopener noreferrer"
@@ -482,11 +470,10 @@
       </div>
     </section>
 
-    <!-- Modalidades de atención -->
-    <section id="modalidades" class="border-y border-hairline bg-alt py-16 sm:py-24">
+    <!-- Modalidades y cómo empezamos (banda editorial unificada) -->
+    <section id="modalidades" class="border-y border-subtle bg-alt py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="grid gap-12 md:grid-cols-2 md:gap-0">
-
           <div class="reveal md:pr-14">
             <h2 class="text-ink">Presencial en Mendoza</h2>
             <p class="mt-4 text-ink-secondary">
@@ -494,25 +481,19 @@
             </p>
           </div>
 
-          <div class="reveal border-t border-hairline pt-10 md:border-l md:border-t-0 md:pl-14 md:pt-0" style="--reveal-delay: 100ms">
+          <div class="reveal border-t border-hairline pt-10 md:border-l md:border-t-0 md:pl-14 md:pt-0" style="--reveal-delay: 90ms">
             <h2 class="text-ink">Terapia Online</h2>
             <p class="mt-4 text-ink-secondary">
               Sesiones por videollamada para cualquier punto de Argentina y el exterior, con el mismo encuadre clínico y la misma reserva que el encuentro presencial.
             </p>
           </div>
-
         </div>
-      </div>
-    </section>
 
-    <!-- Cómo empezamos (nota editorial simple, sin formato funnel de 3 pasos) -->
-    <section id="proceso" class="border-b border-hairline bg-canvas py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl px-5 sm:px-8">
-        <div class="grid gap-8 lg:grid-cols-12 lg:gap-16">
+        <div id="proceso" class="reveal mt-16 grid gap-6 border-t border-hairline pt-12 lg:grid-cols-12 lg:gap-16" style="--reveal-delay: 120ms">
           <div class="lg:col-span-5">
-            <h2 class="reveal text-ink">Cómo empezamos</h2>
+            <h3 class="font-serif text-2xl font-normal text-ink">Cómo empezamos</h3>
           </div>
-          <div class="reveal space-y-4 text-ink-secondary lg:col-span-7" style="--reveal-delay: 80ms">
+          <div class="space-y-3 text-ink-secondary lg:col-span-7">
             <p>
               Para coordinar una primera entrevista, escribime por WhatsApp contándome brevemente si preferís modalidad presencial u online y, si corresponde, tu obra social.
             </p>
@@ -614,15 +595,15 @@
       </div>
     </section>
 
-    <!-- Cierre editorial sobrio (sin banner oscuro tipo SaaS) -->
-    <section class="border-t border-hairline bg-alt py-16 sm:py-24">
+    <!-- Cierre editorial en contraste profundo -->
+    <section class="bg-dark py-20 text-canvas sm:py-24">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-xl">
-            <h2 class="reveal text-ink">
+            <h2 class="reveal text-canvas">
               Consultas y turnos
             </h2>
-            <p class="reveal mt-4 text-ink-secondary" style="--reveal-delay: 60ms">
+            <p class="reveal mt-4 text-canvas/75" style="--reveal-delay: 60ms">
               Escribime por WhatsApp para consultar disponibilidad horaria, obras sociales o cualquier duda antes de iniciar.
             </p>
           </div>
@@ -631,7 +612,7 @@
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Agendar sesión por WhatsApp con la Lic. Martina Cona"
-               class="btn-primary inline-flex w-full items-center justify-center text-sm font-medium sm:w-auto">
+               class="btn-light inline-flex w-full items-center justify-center text-sm font-medium sm:w-auto">
               Escribir por WhatsApp
             </a>
           </div>

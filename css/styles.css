@@ -1,22 +1,22 @@
 /* ==========================================================================
-   Lic. Martina Cona — Clinical Editorial Design System
+   Lic. Martina Cona — Bespoke Editorial Design System
    ========================================================================== */
 
 :root {
   --bg-canvas: #FAF9F7;
-  --bg-alt: #F3F1ED;
+  --bg-alt: #F2EFEA;
+  --bg-dark: #181816;
   --bg-card: #FFFFFF;
   --color-primary: #181816;
-  --color-primary-hover: #2E2E2B;
-  --color-accent: #5C5A55;
+  --color-primary-hover: #2E2E2A;
   --text-primary: #181816;
-  --text-secondary: #54524D;
-  --border-subtle: #E7E4DE;
-  --border-hairline: #D7D3CB;
+  --text-secondary: #57544E;
+  --border-subtle: #E6E2DA;
+  --border-hairline: #D4CFC5;
 
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --ease-calm: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -49,7 +49,7 @@ a, button {
   color: var(--bg-canvas);
 }
 
-/* Typography — scoped so Tailwind CDN Preflight never resets heading sizes */
+/* Editorial typography — scoped so Tailwind CDN Preflight never resets heading sizes */
 body h1,
 body h2,
 body h3,
@@ -59,25 +59,25 @@ body h3,
 }
 
 body main h1 {
-  font-size: clamp(2.15rem, 4vw, 3.35rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  font-weight: 500;
+  font-size: clamp(2.55rem, 5vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 400;
   text-wrap: balance;
 }
 
 body main h2 {
-  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
-  line-height: 1.18;
-  letter-spacing: -0.015em;
-  font-weight: 500;
+  font-size: clamp(1.9rem, 3.1vw, 2.65rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 400;
   text-wrap: balance;
 }
 
 body main h3 {
-  font-size: clamp(1.15rem, 1.5vw, 1.32rem);
-  line-height: 1.32;
-  letter-spacing: -0.005em;
+  font-size: clamp(1.25rem, 1.6vw, 1.45rem);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   font-weight: 500;
 }
 
@@ -90,41 +90,57 @@ body main p {
 
 @media (min-width: 768px) {
   body main p {
-    font-size: 1.04rem;
+    font-size: 1.05rem;
   }
 }
 
 /* Header */
 .site-header {
-  background-color: rgba(250, 249, 247, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-subtle);
-  transition: background-color 0.25s var(--ease-calm),
-              border-color 0.25s var(--ease-calm);
+  background-color: rgba(250, 249, 247, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s var(--ease-editorial),
+              border-color 0.3s var(--ease-editorial);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(250, 249, 247, 0.98);
-  border-bottom-color: var(--border-hairline);
+  background-color: rgba(250, 249, 247, 0.96);
+  border-bottom-color: var(--border-subtle);
 }
 
-/* Subtle text links */
+/* Refined links */
 .nav-link {
+  position: relative;
   color: var(--text-secondary);
-  transition: color 0.2s var(--ease-calm);
+  transition: color 0.25s var(--ease-editorial);
 }
 
 .nav-link:hover {
   color: var(--text-primary);
 }
 
-/* Subtle reveal (minimal distance, no exaggerated bounce) */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 2px;
+  transition: border-color 0.25s var(--ease-editorial),
+              opacity 0.25s var(--ease-editorial);
+}
+
+.text-link:hover {
+  border-bottom-color: var(--text-primary);
+}
+
+/* Calm reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.6s var(--ease-calm),
-              transform 0.6s var(--ease-calm);
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease-editorial),
+              transform 0.7s var(--ease-editorial);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -133,41 +149,66 @@ body main p {
   transform: translateY(0);
 }
 
-/* Clean architectural image frames (no trendy arch cutout or floating wireframes) */
+/* Gallery-grade image frames */
 .editorial-frame {
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 6px;
   background-color: var(--bg-alt);
-  border: 1px solid var(--border-subtle);
+  box-shadow: 0 24px 48px -28px rgba(24, 24, 22, 0.22);
 }
 
-/* Crisp rectangular clinical buttons (flat, zero AI pill-shadow) */
+.editorial-frame img {
+  transition: transform 0.9s var(--ease-editorial);
+}
+
+.editorial-frame:hover img {
+  transform: scale(1.02);
+}
+
+/* Crisp editorial buttons */
 .btn-primary {
   background-color: var(--color-primary);
   color: var(--bg-canvas);
   border: 1px solid var(--color-primary);
-  border-radius: 3px;
-  padding: 13px 26px;
+  border-radius: 6px;
+  padding: 14px 28px;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color 0.2s var(--ease-calm),
-              border-color 0.2s var(--ease-calm);
+  transition: background-color 0.25s var(--ease-editorial),
+              transform 0.25s var(--ease-editorial);
 }
 
 .btn-primary:hover {
   background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-light {
+  background-color: var(--bg-canvas);
+  color: var(--color-primary);
+  border: 1px solid var(--bg-canvas);
+  border-radius: 6px;
+  padding: 14px 28px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.25s var(--ease-editorial),
+              transform 0.25s var(--ease-editorial);
+}
+
+.btn-light:hover {
+  background-color: var(--bg-alt);
+  transform: translateY(-1px);
 }
 
 .btn-outline {
   border: 1px solid var(--border-hairline);
   color: var(--text-primary);
   background-color: transparent;
-  border-radius: 3px;
+  border-radius: 6px;
   padding: 9px 18px;
-  transition: border-color 0.2s var(--ease-calm),
-              background-color 0.2s var(--ease-calm),
-              color 0.2s var(--ease-calm);
+  transition: border-color 0.25s var(--ease-editorial),
+              background-color 0.25s var(--ease-editorial),
+              color 0.25s var(--ease-editorial);
 }
 
 .btn-outline:hover {
@@ -176,14 +217,36 @@ body main p {
   color: var(--bg-canvas);
 }
 
-/* Clean ruled list rows (still, quiet, zero sliding gimmicks) */
-.topic-row {
-  border-bottom: 1px solid var(--border-subtle);
+/* Museum-style 2x2 hairline grid */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.editorial-grid-cell {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 768px) {
+  .editorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editorial-grid-cell {
+    padding: 2.5rem 2.75rem 2.5rem 0;
+  }
+
+  .editorial-grid-cell:nth-child(even) {
+    padding: 2.5rem 0 2.5rem 2.75rem;
+    border-left: 1px solid var(--border-hairline);
+  }
 }
 
 /* Accessible FAQ Accordion (CSS Grid 0fr -> 1fr) */
 .faq-item {
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .faq-trigger {
@@ -192,7 +255,7 @@ body main p {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.35rem 0;
+  padding: 1.45rem 0;
   text-align: left;
   background: transparent;
   color: var(--text-primary);
@@ -202,7 +265,7 @@ body main p {
 .faq-icon {
   flex-shrink: 0;
   color: var(--text-secondary);
-  transition: transform 0.28s var(--ease-calm);
+  transition: transform 0.3s var(--ease-editorial);
 }
 
 .faq-trigger[aria-expanded='true'] .faq-icon {
@@ -212,7 +275,7 @@ body main p {
 .faq-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s var(--ease-calm);
+  transition: grid-template-rows 0.32s var(--ease-editorial);
 }
 
 .faq-panel[data-open='true'] {
@@ -224,7 +287,7 @@ body main p {
 }
 
 .faq-panel-content {
-  padding-bottom: 1.4rem;
+  padding-bottom: 1.5rem;
   color: var(--text-secondary);
 }
 
@@ -233,16 +296,16 @@ body main p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
   border: 1px solid var(--text-primary);
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   line-height: 1;
   flex-shrink: 0;
-  transition: background-color 0.2s var(--ease-calm),
-              color 0.2s var(--ease-calm);
+  transition: background-color 0.25s var(--ease-editorial),
+              color 0.25s var(--ease-editorial);
 }
 
 a:hover .monogram-mark {
@@ -252,7 +315,7 @@ a:hover .monogram-mark {
 
 .monogram-mark .m-mc {
   font-family: var(--font-serif);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.05em;
 }
@@ -265,7 +328,7 @@ a:hover .monogram-mark {
 
 .brand-wordmark .brand-name {
   font-family: var(--font-serif);
-  font-size: 1.18rem;
+  font-size: 1.24rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--text-primary);
@@ -274,7 +337,7 @@ a:hover .monogram-mark {
 
 .brand-wordmark .brand-sub {
   font-family: var(--font-sans);
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -282,47 +345,47 @@ a:hover .monogram-mark {
   margin-top: 2px;
 }
 
-/* Floating WhatsApp button (calm, solid, zero pulsing ring) */
+/* Floating WhatsApp button */
 .wa-float {
   position: fixed;
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   right: calc(20px + env(safe-area-inset-right, 0px));
   z-index: 50;
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 9999px;
   background-color: var(--color-primary);
   color: var(--bg-canvas);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 22px -8px rgba(24, 24, 22, 0.36);
-  transition: background-color 0.2s var(--ease-calm),
-              transform 0.2s var(--ease-calm);
+  box-shadow: 0 10px 26px -8px rgba(24, 24, 22, 0.38);
+  transition: background-color 0.25s var(--ease-editorial),
+              transform 0.25s var(--ease-editorial);
 }
 
 .wa-float:hover {
   background-color: var(--color-primary-hover);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 /* Mini WhatsApp popup card — Liquid Glass effect */
 .wa-popup {
   position: fixed;
-  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
   right: calc(20px + env(safe-area-inset-right, 0px));
   z-index: 50;
-  width: min(320px, calc(100vw - 40px));
+  width: min(322px, calc(100vw - 40px));
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.8) 0%,
     rgba(250, 249, 247, 0.66) 55%,
-    rgba(243, 241, 237, 0.72) 100%
+    rgba(242, 239, 234, 0.72) 100%
   );
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.74);
-  border-radius: 16px;
+  border-radius: 18px;
   box-shadow:
     0 22px 44px -18px rgba(24, 24, 22, 0.22),
     0 2px 10px rgba(24, 24, 22, 0.05),
@@ -333,8 +396,8 @@ a:hover .monogram-mark {
   opacity: 0;
   transform: translateY(8px) scale(0.98);
   pointer-events: none;
-  transition: opacity 0.26s var(--ease-calm),
-              transform 0.26s var(--ease-calm);
+  transition: opacity 0.28s var(--ease-editorial),
+              transform 0.28s var(--ease-editorial);
 }
 
 .wa-popup.is-open {
@@ -367,8 +430,8 @@ a:hover .monogram-mark {
   background: rgba(255, 255, 255, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.68);
   color: var(--text-secondary);
-  transition: background-color 0.2s var(--ease-calm),
-              color 0.2s var(--ease-calm);
+  transition: background-color 0.2s var(--ease-editorial),
+              color 0.2s var(--ease-editorial);
 }
 
 .wa-popup-close:hover {
@@ -438,7 +501,10 @@ button:focus-visible {
 
   .site-header,
   .nav-link,
+  .text-link,
+  .editorial-frame img,
   .btn-primary,
+  .btn-light,
   .btn-outline,
   .faq-panel,
   .faq-icon,
