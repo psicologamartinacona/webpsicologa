@@ -1,18 +1,10 @@
 (() => {
   const header = document.querySelector('.site-header');
-  const progress = document.getElementById('scroll-progress');
   const menuBtn = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
 
-  // Header scroll state + reading progress hairline
-  const onScroll = () => {
-    const y = window.scrollY;
-    header?.classList.toggle('is-scrolled', y > 24);
-    if (progress) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-    }
-  };
+  // Header scroll state
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 16);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 

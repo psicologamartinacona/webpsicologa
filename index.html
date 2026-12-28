@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN + Paleta -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -59,23 +59,23 @@
         extend: {
           colors: {
             canvas: '#FAF9F7',
-            alt: '#F2F0EC',
+            alt: '#F3F1ED',
             card: '#FFFFFF',
             primary: {
-              DEFAULT: '#1A1A18',
-              hover: '#30302C'
+              DEFAULT: '#181816',
+              hover: '#2E2E2B'
             },
-            accent: '#66645F',
+            accent: '#5C5A55',
             ink: {
-              DEFAULT: '#1A1A18',
-              secondary: '#5A5853'
+              DEFAULT: '#181816',
+              secondary: '#54524D'
             },
-            subtle: '#E6E3DD',
-            hairline: '#D4D0C8'
+            subtle: '#E7E4DE',
+            hairline: '#D7D3CB'
           },
           fontFamily: {
-            serif: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
           }
         }
       }
@@ -83,7 +83,7 @@
   </script>
 
   <!-- Estilos editoriales -->
-  <link rel="stylesheet" href="css/styles.css?v=7">
+  <link rel="stylesheet" href="css/styles.css?v=8">
 
   <!-- Lucide Icons CDN -->
   <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
@@ -263,9 +263,7 @@
 </head>
 <body class="bg-canvas text-ink antialiased">
 
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <a href="#contenido-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-canvas">
+  <a href="#contenido-principal" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-canvas">
     Saltar al contenido principal
   </a>
 
@@ -290,10 +288,8 @@
            target="_blank"
            rel="noopener noreferrer"
            aria-label="Solicitar turnos por WhatsApp con la Lic. Martina Cona"
-           class="btn-outline inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium">
-          <span>Turnos</span>
-          <span class="btn-arrow" aria-hidden="true">→</span>
-          <span>WhatsApp</span>
+           class="btn-outline inline-flex shrink-0 items-center whitespace-nowrap text-sm font-medium">
+          Solicitar turno
         </a>
       </nav>
 
@@ -325,59 +321,54 @@
 
   <main id="contenido-principal">
 
-    <!-- Hero Editorial -->
-    <section id="inicio" class="pb-16 pt-8 sm:pb-24 sm:pt-14 lg:pt-20">
+    <!-- Hero -->
+    <section id="inicio" class="pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pt-20">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
-        <div class="grid items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-14">
+        <div class="grid items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
 
           <div class="lg:col-span-7">
-            <p class="reveal text-[11px] font-medium uppercase tracking-[0.22em] text-accent">
-              Psicóloga Psicoanalista · Mat. 6122 · Mendoza
+            <p class="reveal text-xs font-medium uppercase tracking-[0.16em] text-ink-secondary">
+              Ciudad de Mendoza · Mat. 6122
             </p>
 
-            <h1 class="reveal mt-6 text-ink" style="--reveal-delay: 80ms">
-              Un espacio de escucha clínica para habitar tu vida con mayor <em class="italic font-normal text-primary">vitalidad.</em>
+            <h1 class="reveal mt-5 text-ink" style="--reveal-delay: 60ms">
+              Psicóloga psicoanalista en Mendoza.
             </h1>
 
-            <div class="reveal mt-8 border-t border-hairline pt-7" style="--reveal-delay: 160ms">
-              <p class="text-ink-secondary">
-                Psicoanálisis y atención psicológica presencial en Ciudad de Mendoza y modalidad online para adolescentes, jóvenes y adultos. Un espacio para acompañar lo que se presenta en la cotidianidad y sostener proyectos propios.
-              </p>
+            <p class="reveal mt-6 text-ink-secondary" style="--reveal-delay: 120ms">
+              Atención clínica presencial en Ciudad de Mendoza y sesiones online para adolescentes, jóvenes y adultos. Un espacio reservado para acompañar lo que se presenta en la cotidianidad y sostener proyectos propios.
+            </p>
 
-              <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
-                <a href="https://wa.me/5492612729847?text=Hola%20Martina,%20vi%20tu%20web%20y%20quer%C3%ADa%20consultar%20por%20disponibilidad%20para%20sesiones."
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Consultar disponibilidad por WhatsApp con la Lic. Martina Cona"
-                   class="btn-primary inline-flex w-full items-center justify-center gap-2.5 text-[15px] font-medium sm:w-auto">
-                  <span>Consultar disponibilidad</span>
-                  <span class="btn-arrow" aria-hidden="true">↗</span>
-                </a>
-                <span class="text-center text-xs font-medium tracking-wide text-ink-secondary sm:text-left">
-                  WhatsApp directo · Obras sociales y particular
-                </span>
-              </div>
+            <div class="reveal mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5" style="--reveal-delay: 180ms">
+              <a href="https://wa.me/5492612729847?text=Hola%20Martina,%20vi%20tu%20web%20y%20quer%C3%ADa%20consultar%20por%20disponibilidad%20para%20sesiones."
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="Consultar disponibilidad por WhatsApp con la Lic. Martina Cona"
+                 class="btn-primary inline-flex w-full items-center justify-center text-sm font-medium sm:w-auto">
+                Consultar disponibilidad por WhatsApp
+              </a>
+              <span class="text-center text-xs text-ink-secondary sm:text-left">
+                Obras sociales y particular
+              </span>
             </div>
 
-            <p class="reveal mt-10 text-xs tracking-wide text-ink-secondary" style="--reveal-delay: 240ms">
-              Lic. en Psicología (Universidad del Aconcagua) · Mat. 6122 · Ciudad de Mendoza
+            <p class="reveal mt-10 border-t border-subtle pt-5 text-xs text-ink-secondary" style="--reveal-delay: 220ms">
+              Lic. en Psicología · Universidad del Aconcagua · Atención presencial y online
             </p>
           </div>
 
-          <figure class="mx-auto w-full max-w-[320px] sm:max-w-sm lg:col-span-5 lg:max-w-none">
-            <div class="hero-portrait-wrap">
-              <div class="hero-arch aspect-[4/5] w-full">
-                <img src="assets/img/martina-cona.webp"
-                     alt="Lic. Martina Cona, psicóloga psicoanalista en Mendoza"
-                     width="709"
-                     height="800"
-                     class="h-full w-full object-cover object-top"
-                     loading="eager"
-                     fetchpriority="high"
-                     decoding="async">
-              </div>
+          <figure class="mx-auto w-full max-w-[340px] sm:max-w-sm lg:col-span-5 lg:max-w-none">
+            <div class="editorial-frame aspect-[4/5] w-full">
+              <img src="assets/img/martina-cona.webp?v=2"
+                   alt="Lic. Martina Cona, psicóloga psicoanalista en Mendoza"
+                   width="709"
+                   height="800"
+                   class="h-full w-full object-cover object-top"
+                   loading="eager"
+                   fetchpriority="high"
+                   decoding="async">
             </div>
-            <figcaption class="mt-5 text-right text-xs text-ink-secondary">
+            <figcaption class="mt-3 text-xs text-ink-secondary">
               Lic. Martina Cona · Mat. 6122
             </figcaption>
           </figure>
@@ -450,8 +441,8 @@
         <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
 
           <figure class="reveal order-2 lg:order-1 lg:col-span-6">
-            <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-subtle bg-alt">
-              <img src="assets/img/consultorio.webp"
+            <div class="editorial-frame aspect-[4/3] w-full">
+              <img src="assets/img/consultorio.webp?v=2"
                    alt="Consultorio psicológico privado en Ciudad de Mendoza - Lic. Martina Cona"
                    width="1280"
                    height="853"
@@ -623,27 +614,27 @@
       </div>
     </section>
 
-    <!-- CTA Final -->
-    <section class="bg-primary py-20 text-canvas sm:py-24">
-      <div class="mx-auto flex max-w-3xl flex-col items-center px-5 text-center sm:px-8">
-        <h2 class="reveal text-canvas">
-          Dar el primer paso también es parte del proceso.
-        </h2>
-        <p class="reveal mt-5 text-canvas/85" style="--reveal-delay: 140ms">
-          Escribime para consultar disponibilidad horaria y despejar cualquier duda sobre las sesiones.
-        </p>
-        <div class="reveal mt-10 flex flex-col items-center gap-3" style="--reveal-delay: 210ms">
-          <a href="https://wa.me/5492612729847?text=Hola%20Martina,%20vi%20tu%20web%20y%20quer%C3%ADa%20consultar%20por%20disponibilidad%20para%20sesiones."
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Agendar sesión por WhatsApp con la Lic. Martina Cona"
-             class="btn-light inline-flex items-center justify-center gap-2.5 text-sm font-medium sm:text-base">
-            <span>Agendar por WhatsApp</span>
-            <span class="btn-arrow" aria-hidden="true">↗</span>
-          </a>
-          <span class="text-xs text-canvas/65">
-            Obras sociales y atención particular
-          </span>
+    <!-- Cierre editorial sobrio (sin banner oscuro tipo SaaS) -->
+    <section class="border-t border-hairline bg-alt py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-xl">
+            <h2 class="reveal text-ink">
+              Consultas y turnos
+            </h2>
+            <p class="reveal mt-4 text-ink-secondary" style="--reveal-delay: 60ms">
+              Escribime por WhatsApp para consultar disponibilidad horaria, obras sociales o cualquier duda antes de iniciar.
+            </p>
+          </div>
+          <div class="reveal shrink-0" style="--reveal-delay: 120ms">
+            <a href="https://wa.me/5492612729847?text=Hola%20Martina,%20vi%20tu%20web%20y%20quer%C3%ADa%20consultar%20por%20disponibilidad%20para%20sesiones."
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Agendar sesión por WhatsApp con la Lic. Martina Cona"
+               class="btn-primary inline-flex w-full items-center justify-center text-sm font-medium sm:w-auto">
+              Escribir por WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -767,6 +758,6 @@
     </svg>
   </button>
 
-  <script defer src="js/main.js?v=5"></script>
+  <script defer src="js/main.js?v=6"></script>
 </body>
 </html>

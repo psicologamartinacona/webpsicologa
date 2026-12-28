@@ -1,27 +1,27 @@
 /* ==========================================================================
-   Lic. Martina Cona — Editorial Design System
+   Lic. Martina Cona — Clinical Editorial Design System
    ========================================================================== */
 
 :root {
   --bg-canvas: #FAF9F7;
-  --bg-alt: #F2F0EC;
+  --bg-alt: #F3F1ED;
   --bg-card: #FFFFFF;
-  --color-primary: #1A1A18;
-  --color-primary-hover: #30302C;
-  --color-accent: #66645F;
-  --text-primary: #1A1A18;
-  --text-secondary: #5A5853;
-  --border-subtle: #E6E3DD;
-  --border-hairline: #D4D0C8;
+  --color-primary: #181816;
+  --color-primary-hover: #2E2E2B;
+  --color-accent: #5C5A55;
+  --text-primary: #181816;
+  --text-secondary: #54524D;
+  --border-subtle: #E7E4DE;
+  --border-hairline: #D7D3CB;
 
-  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ease-calm: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 84px;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -32,11 +32,6 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-a, button {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
@@ -44,12 +39,17 @@ body {
   font-feature-settings: "kern" 1, "liga" 1;
 }
 
+a, button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 ::selection {
   background-color: var(--color-primary);
   color: var(--bg-canvas);
 }
 
-/* Fluid editorial typography — scoped with higher specificity so Tailwind CDN Preflight cannot reset it */
+/* Typography — scoped so Tailwind CDN Preflight never resets heading sizes */
 body h1,
 body h2,
 body h3,
@@ -59,107 +59,73 @@ body h3,
 }
 
 body main h1 {
-  font-size: clamp(2.25rem, 4.4vw, 3.65rem);
-  line-height: 1.14;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   font-weight: 500;
   text-wrap: balance;
 }
 
 body main h2 {
-  font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
   line-height: 1.18;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   font-weight: 500;
   text-wrap: balance;
 }
 
 body main h3 {
-  font-size: clamp(1.25rem, 1.7vw, 1.48rem);
-  line-height: 1.3;
+  font-size: clamp(1.15rem, 1.5vw, 1.32rem);
+  line-height: 1.32;
   letter-spacing: -0.005em;
   font-weight: 500;
 }
 
 body main p {
-  font-size: 1.02rem;
-  line-height: 1.68;
-  max-width: 60ch;
+  font-size: 1rem;
+  line-height: 1.72;
+  max-width: 58ch;
   text-wrap: pretty;
 }
 
 @media (min-width: 768px) {
   body main p {
-    font-size: 1.08rem;
+    font-size: 1.04rem;
   }
-}
-
-/* Subtle top reading progress hairline */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 60;
-  height: 2px;
-  width: 100%;
-  background-color: var(--color-primary);
-  transform-origin: left;
-  transform: scaleX(0);
-  pointer-events: none;
 }
 
 /* Header */
 .site-header {
-  background-color: rgba(250, 249, 247, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.35s var(--ease-organic),
-              background-color 0.35s var(--ease-organic);
+  background-color: rgba(250, 249, 247, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.25s var(--ease-calm),
+              border-color 0.25s var(--ease-calm);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(250, 249, 247, 0.96);
-  border-bottom-color: var(--border-subtle);
+  background-color: rgba(250, 249, 247, 0.98);
+  border-bottom-color: var(--border-hairline);
 }
 
-/* Editorial underline link */
+/* Subtle text links */
 .nav-link {
-  position: relative;
   color: var(--text-secondary);
-  transition: color 0.25s var(--ease-organic);
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 100%;
-  height: 1px;
-  background-color: var(--text-primary);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.35s var(--ease-organic);
+  transition: color 0.2s var(--ease-calm);
 }
 
 .nav-link:hover {
   color: var(--text-primary);
 }
 
-.nav-link:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-/* Scroll reveal with stagger */
+/* Subtle reveal (minimal distance, no exaggerated bounce) */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.8s var(--ease-organic),
-              transform 0.8s var(--ease-organic);
+  transform: translateY(10px);
+  transition: opacity 0.6s var(--ease-calm),
+              transform 0.6s var(--ease-calm);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 .reveal.is-visible {
@@ -167,155 +133,57 @@ body main p {
   transform: translateY(0);
 }
 
-/* Hero editorial arch with quiet offset hairline */
-.hero-portrait-wrap {
-  position: relative;
-}
-
-.hero-portrait-wrap::after {
-  content: '';
-  position: absolute;
-  inset: 14px -12px -12px 14px;
-  border-radius: 220px 220px 14px 14px;
-  border: 1px solid var(--border-hairline);
-  pointer-events: none;
-  z-index: 0;
-}
-
-@media (max-width: 639px) {
-  .hero-portrait-wrap::after {
-    inset: 10px -8px -8px 10px;
-  }
-}
-
-.hero-arch {
-  position: relative;
-  z-index: 1;
-  border-radius: 220px 220px 14px 14px;
+/* Clean architectural image frames (no trendy arch cutout or floating wireframes) */
+.editorial-frame {
   overflow: hidden;
+  border-radius: 3px;
   background-color: var(--bg-alt);
+  border: 1px solid var(--border-subtle);
 }
 
-.hero-arch img {
-  animation: hero-settle 1.05s var(--ease-organic) both;
-  will-change: opacity, transform;
-}
-
-@keyframes hero-settle {
-  from {
-    opacity: 0;
-    transform: scale(1.035);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Buttons */
+/* Crisp rectangular clinical buttons (flat, zero AI pill-shadow) */
 .btn-primary {
   background-color: var(--color-primary);
   color: var(--bg-canvas);
-  border-radius: 9999px;
-  padding: 15px 30px;
+  border: 1px solid var(--color-primary);
+  border-radius: 3px;
+  padding: 13px 26px;
   white-space: nowrap;
   flex-shrink: 0;
-  box-shadow: 0 10px 26px -10px rgba(26, 26, 24, 0.34);
-  transition: background-color 0.3s var(--ease-organic),
-              transform 0.3s var(--ease-organic),
-              box-shadow 0.3s var(--ease-organic);
+  transition: background-color 0.2s var(--ease-calm),
+              border-color 0.2s var(--ease-calm);
 }
 
 .btn-primary:hover {
   background-color: var(--color-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 14px 30px -10px rgba(26, 26, 24, 0.44);
-}
-
-.btn-light {
-  background-color: var(--bg-canvas);
-  color: var(--color-primary);
-  border-radius: 9999px;
-  padding: 16px 32px;
-  transition: background-color 0.3s var(--ease-organic),
-              transform 0.3s var(--ease-organic);
-}
-
-.btn-light:hover {
-  background-color: var(--bg-alt);
-  transform: translateY(-2px);
+  border-color: var(--color-primary-hover);
 }
 
 .btn-outline {
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
-  border-radius: 9999px;
-  padding: 9px 19px;
-  transition: background-color 0.3s var(--ease-organic),
-              color 0.3s var(--ease-organic);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  background-color: transparent;
+  border-radius: 3px;
+  padding: 9px 18px;
+  transition: border-color 0.2s var(--ease-calm),
+              background-color 0.2s var(--ease-calm),
+              color 0.2s var(--ease-calm);
 }
 
 .btn-outline:hover {
+  border-color: var(--color-primary);
   background-color: var(--color-primary);
   color: var(--bg-canvas);
 }
 
-.btn-primary .btn-arrow,
-.btn-light .btn-arrow,
-.btn-outline .btn-arrow {
-  display: inline-block;
-  transition: transform 0.25s var(--ease-organic);
-}
-
-.btn-primary:hover .btn-arrow,
-.btn-light:hover .btn-arrow {
-  transform: translate(2px, -2px);
-}
-
-.btn-outline:hover .btn-arrow {
-  transform: translateX(3px);
-}
-
-/* Editorial hairline rows (replaces generic boxy icon cards) */
+/* Clean ruled list rows (still, quiet, zero sliding gimmicks) */
 .topic-row {
-  position: relative;
-  border-bottom: 1px solid var(--border-hairline);
-  transition: background-color 0.35s var(--ease-organic);
-}
-
-.topic-row::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background-color: var(--color-accent);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.35s var(--ease-organic);
-}
-
-.topic-row:hover {
-  background-color: rgba(242, 240, 236, 0.65);
-}
-
-.topic-row:hover::before {
-  transform: scaleY(1);
-  transform-origin: top;
-}
-
-.topic-row-inner {
-  transition: transform 0.35s var(--ease-organic);
-}
-
-.topic-row:hover .topic-row-inner {
-  transform: translateX(8px);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 /* Accessible FAQ Accordion (CSS Grid 0fr -> 1fr) */
 .faq-item {
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .faq-trigger {
@@ -324,7 +192,7 @@ body main p {
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1.5rem 0;
+  padding: 1.35rem 0;
   text-align: left;
   background: transparent;
   color: var(--text-primary);
@@ -333,8 +201,8 @@ body main p {
 
 .faq-icon {
   flex-shrink: 0;
-  color: var(--color-accent);
-  transition: transform 0.35s var(--ease-organic);
+  color: var(--text-secondary);
+  transition: transform 0.28s var(--ease-calm);
 }
 
 .faq-trigger[aria-expanded='true'] .faq-icon {
@@ -344,7 +212,7 @@ body main p {
 .faq-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.35s ease;
+  transition: grid-template-rows 0.3s var(--ease-calm);
 }
 
 .faq-panel[data-open='true'] {
@@ -356,72 +224,25 @@ body main p {
 }
 
 .faq-panel-content {
-  padding-bottom: 1.5rem;
+  padding-bottom: 1.4rem;
   color: var(--text-secondary);
 }
 
-/* Floating WhatsApp button (56x56 circular + iPhone safe-area + pulse-ring every 4s) */
-.wa-float {
-  position: fixed;
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  right: calc(20px + env(safe-area-inset-right, 0px));
-  z-index: 50;
-  width: 56px;
-  height: 56px;
-  border-radius: 9999px;
-  background-color: var(--color-primary);
-  color: var(--bg-canvas);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 12px 28px -8px rgba(26, 26, 24, 0.42);
-  transition: background-color 0.3s var(--ease-organic),
-              transform 0.3s var(--ease-organic);
-  isolation: isolate;
-}
-
-.wa-float:hover {
-  background-color: var(--color-primary-hover);
-  transform: translateY(-2px);
-}
-
-.wa-float::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 1.5px solid var(--color-primary);
-  z-index: -1;
-  animation: pulse-ring 4s var(--ease-organic) infinite;
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  45%, 100% {
-    transform: scale(1.52);
-    opacity: 0;
-  }
-}
-
-/* Sober editorial monogram mark (header/footer) */
+/* Minimal monogram & wordmark */
 .monogram-mark {
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
   border: 1px solid var(--text-primary);
-  background-color: transparent;
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
   line-height: 1;
   flex-shrink: 0;
-  transition: background-color 0.3s var(--ease-organic),
-              color 0.3s var(--ease-organic);
+  transition: background-color 0.2s var(--ease-calm),
+              color 0.2s var(--ease-calm);
 }
 
 a:hover .monogram-mark {
@@ -431,77 +252,89 @@ a:hover .monogram-mark {
 
 .monogram-mark .m-mc {
   font-family: var(--font-serif);
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1;
+  letter-spacing: 0.05em;
 }
 
 .brand-wordmark {
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 .brand-wordmark .brand-name {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.18rem;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   white-space: nowrap;
 }
 
 .brand-wordmark .brand-sub {
   font-family: var(--font-sans);
-  font-size: 0.625rem;
+  font-size: 0.65rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
-/* Focus visible accessibility */
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
+/* Floating WhatsApp button (calm, solid, zero pulsing ring) */
+.wa-float {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background-color: var(--color-primary);
+  color: var(--bg-canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px -8px rgba(24, 24, 22, 0.36);
+  transition: background-color 0.2s var(--ease-calm),
+              transform 0.2s var(--ease-calm);
 }
 
-.mobile-menu[hidden] {
-  display: none;
+.wa-float:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
 }
 
 /* Mini WhatsApp popup card — Liquid Glass effect */
 .wa-popup {
   position: fixed;
-  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   right: calc(20px + env(safe-area-inset-right, 0px));
   z-index: 50;
-  width: min(324px, calc(100vw - 40px));
+  width: min(320px, calc(100vw - 40px));
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(250, 249, 247, 0.62) 55%,
-    rgba(242, 240, 236, 0.68) 100%
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(250, 249, 247, 0.66) 55%,
+    rgba(243, 241, 237, 0.72) 100%
   );
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 22px;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  border-radius: 16px;
   box-shadow:
-    0 24px 48px -18px rgba(26, 26, 24, 0.24),
-    0 2px 10px rgba(26, 26, 24, 0.06),
+    0 22px 44px -18px rgba(24, 24, 22, 0.22),
+    0 2px 10px rgba(24, 24, 22, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0 rgba(26, 26, 24, 0.06);
+    inset 0 -1px 0 rgba(24, 24, 22, 0.06);
   overflow: hidden;
   transform-origin: bottom right;
   opacity: 0;
-  transform: translateY(10px) scale(0.97);
+  transform: translateY(8px) scale(0.98);
   pointer-events: none;
-  transition: opacity 0.32s var(--ease-organic),
-              transform 0.32s var(--ease-organic);
+  transition: opacity 0.26s var(--ease-calm),
+              transform 0.26s var(--ease-calm);
 }
 
 .wa-popup.is-open {
@@ -519,27 +352,27 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.38);
-  border-bottom: 1px solid rgba(26, 26, 24, 0.08);
+  padding: 13px 15px;
+  background: rgba(255, 255, 255, 0.42);
+  border-bottom: 1px solid rgba(24, 24, 22, 0.07);
 }
 
 .wa-popup-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.68);
   color: var(--text-secondary);
-  transition: background-color 0.2s var(--ease-organic),
-              color 0.2s var(--ease-organic);
+  transition: background-color 0.2s var(--ease-calm),
+              color 0.2s var(--ease-calm);
 }
 
 .wa-popup-close:hover {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   color: var(--text-primary);
 }
 
@@ -559,25 +392,36 @@ button:focus-visible {
 }
 
 .wa-popup-bubble {
-  background: rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  border-radius: 6px 16px 16px 16px;
+  border-radius: 4px 12px 12px 12px;
   padding: 12px 14px;
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--text-primary);
 }
 
-/* Safe-area bottom padding on mobile footer so floating WhatsApp never overlaps */
+/* Safe-area bottom padding on mobile footer */
 .site-footer {
-  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 640px) {
   .site-footer {
     padding-bottom: 3rem;
   }
+}
+
+/* Accessibility focus */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.mobile-menu[hidden] {
+  display: none;
 }
 
 /* Reduced motion */
@@ -592,34 +436,15 @@ button:focus-visible {
     transition: none;
   }
 
-  .hero-arch img,
-  .wa-float::before {
-    animation: none;
-  }
-
-  .wa-float::before {
-    display: none;
-  }
-
   .site-header,
-  .nav-link::after,
+  .nav-link,
   .btn-primary,
-  .btn-light,
   .btn-outline,
-  .topic-row,
-  .topic-row::before,
-  .topic-row-inner,
   .faq-panel,
   .faq-icon,
   .wa-popup,
   .wa-float,
-  .btn-primary .btn-arrow,
-  .btn-light .btn-arrow,
-  .btn-outline .btn-arrow {
+  .monogram-mark {
     transition: none;
-  }
-
-  .scroll-progress {
-    display: none;
   }
 }
