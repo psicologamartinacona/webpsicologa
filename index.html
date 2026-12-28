@@ -46,48 +46,15 @@
   <meta name="twitter:image" content="https://psicologamartinacona.com/assets/img/og-image.png">
 
   <!-- Preconnect -->
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN + Paleta -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            canvas: '#FAF9F7',
-            alt: '#F2EFEA',
-            dark: '#181816',
-            card: '#FFFFFF',
-            primary: {
-              DEFAULT: '#181816',
-              hover: '#2E2E2A'
-            },
-            accent: '#57544E',
-            ink: {
-              DEFAULT: '#181816',
-              secondary: '#57544E'
-            },
-            subtle: '#E6E2DA',
-            hairline: '#D4CFC5'
-          },
-          fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <!-- Tailwind compilado (cargado ANTES de styles.css) -->
+  <link rel="stylesheet" href="css/tailwind.css?v=1">
 
   <!-- Estilos editoriales -->
-  <link rel="stylesheet" href="css/styles.css?v=11">
-
-  <!-- Lucide Icons CDN -->
-  <script defer src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css?v=12">
 
   <!-- Schema JSON-LD: @graph SEO avanzado -->
   <script type="application/ld+json">
@@ -300,7 +267,11 @@
               aria-expanded="false"
               aria-controls="mobile-menu"
               aria-label="Abrir menú">
-        <i data-lucide="menu" class="h-5 w-5" stroke-width="1.5"></i>
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
       </button>
     </div>
 
@@ -337,7 +308,7 @@
             </h1>
 
             <p class="reveal mt-6 text-ink-secondary" style="--reveal-delay: 120ms">
-              Atención clínica presencial y modalidad online para adolescentes, jóvenes y adultos. Un espacio confidencial para acompañar lo que se presenta en la cotidianidad y sostener proyectos propios.
+              Atención clínica presencial y modalidad online para adolescentes, jóvenes y adultos. Un espacio confidencial para hablar con libertad, pensar lo que hoy te preocupa y trabajarlo a tu propio ritmo.
             </p>
 
             <div class="reveal mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:gap-7" style="--reveal-delay: 180ms">
@@ -399,7 +370,7 @@
           <article class="reveal editorial-grid-cell" style="--reveal-delay: 0ms">
             <h3 class="text-ink">Ansiedad, angustia y estrés laboral</h3>
             <p class="mt-2.5 text-ink-secondary">
-              Cuando las exigencias de la cotidianidad desbordan, cuesta frenar o se instala un malestar difícil de atravesar en soledad.
+              Cuando la exigencia diaria desborda, cuesta descansar la mente o aparece un malestar difícil de sobrellevar en soledad.
             </p>
           </article>
 
@@ -413,14 +384,14 @@
           <article class="reveal editorial-grid-cell" style="--reveal-delay: 140ms">
             <h3 class="text-ink">Vínculos, pareja y familia</h3>
             <p class="mt-2.5 text-ink-secondary">
-              Espacio para trabajar conflictos afectivos, comunicación y dinámicas que se repiten, buscando construir vínculos más amenos.
+              Conflictos en las relaciones, límites difíciles de sostener o modos de vincularse que se repiten y generan desgaste.
             </p>
           </article>
 
           <article class="reveal editorial-grid-cell" style="--reveal-delay: 200ms">
-            <h3 class="text-ink">Motivación, iniciativa y proyectos</h3>
+            <h3 class="text-ink">Autoestima, deseo y proyectos</h3>
             <p class="mt-2.5 text-ink-secondary">
-              Cuando aparece el desánimo o cuesta encontrar iniciativa para sostener proyectos a corto y largo plazo, recuperando una posición más implicada.
+              Momentos de desánimo, sensación de estancamiento o dificultad para conectarse con aquello que uno quiere construir.
             </p>
           </article>
         </div>
@@ -434,21 +405,18 @@
 
           <figure class="reveal order-2 lg:order-1 lg:col-span-6">
             <div class="frame-meta" aria-hidden="true">
-              <span>02 — Consultorio</span>
-              <span>Ciudad de Mendoza</span>
+              <span>02 — Espacio clínico</span>
+              <span>Presencial y online</span>
             </div>
             <div class="editorial-frame aspect-[4/3] w-full">
               <img src="assets/img/consultorio.webp?v=2"
-                   alt="Consultorio psicológico privado en Ciudad de Mendoza - Lic. Martina Cona"
+                   alt="Ambiente sereno de consulta psicológica"
                    width="1280"
                    height="853"
                    class="h-full w-full object-cover object-center"
                    loading="lazy"
                    decoding="async">
             </div>
-            <figcaption class="mt-3.5 text-xs text-ink-secondary">
-              Consultorio privado en Ciudad de Mendoza.
-            </figcaption>
           </figure>
 
           <div class="order-1 lg:order-2 lg:col-span-6">
@@ -459,7 +427,7 @@
               Soy Martina Cona, Lic. en Psicología (Mat. 6122) y psicóloga psicoanalista egresada de la Universidad del Aconcagua.
             </p>
             <p class="reveal mt-4 text-ink-secondary" style="--reveal-delay: 130ms">
-              Mi trabajo clínico busca ir más allá del alivio puntual del síntoma: propiciar el despliegue del deseo y el enlace con aquello que te resulta significativo, favoreciendo una posición más vital y subjetivamente implicada en tus proyectos y en la cotidianidad.
+              Acompaño procesos terapéuticos para adolescentes, jóvenes y adultos desde una escucha psicoanalítica. El trabajo clínico ofrece un espacio confidencial para hablar con libertad, pensar aquello que genera malestar y construir respuestas propias a tu ritmo.
             </p>
 
             <div class="reveal mt-8" style="--reveal-delay: 190ms">
@@ -468,7 +436,11 @@
                  rel="noopener noreferrer"
                  aria-label="Ver perfil profesional de la Lic. Martina Cona en LinkedIn"
                  class="btn-outline inline-flex items-center gap-2 text-sm font-medium">
-                <i data-lucide="linkedin" class="h-4 w-4" stroke-width="1.5" aria-hidden="true"></i>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect width="4" height="12" x="2" y="9"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
                 <span>Perfil en LinkedIn</span>
               </a>
             </div>
@@ -531,7 +503,7 @@
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
                 <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿Trabajás con obras sociales o prepagas?</span>
-                <i data-lucide="plus" class="faq-icon h-5 w-5" stroke-width="1.5"></i>
+                <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-1" class="faq-panel" data-open="false">
                 <div class="faq-panel-inner">
@@ -545,7 +517,7 @@
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
                 <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿Cómo sé si es buen momento para empezar terapia?</span>
-                <i data-lucide="plus" class="faq-icon h-5 w-5" stroke-width="1.5"></i>
+                <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-2" class="faq-panel" data-open="false">
                 <div class="faq-panel-inner">
@@ -559,7 +531,7 @@
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
                 <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿A quiénes acompañás?</span>
-                <i data-lucide="plus" class="faq-icon h-5 w-5" stroke-width="1.5"></i>
+                <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-3" class="faq-panel" data-open="false">
                 <div class="faq-panel-inner">
@@ -573,7 +545,7 @@
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
                 <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿Qué diferencia hay entre la atención presencial y la terapia online?</span>
-                <i data-lucide="plus" class="faq-icon h-5 w-5" stroke-width="1.5"></i>
+                <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-4" class="faq-panel" data-open="false">
                 <div class="faq-panel-inner">
@@ -587,7 +559,7 @@
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
                 <span class="font-serif text-[1.35rem] font-medium sm:text-[1.55rem]">¿Cómo coordino una primera sesión y cuánto dura?</span>
-                <i data-lucide="plus" class="faq-icon h-5 w-5" stroke-width="1.5"></i>
+                <svg class="faq-icon h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <div id="faq-5" class="faq-panel" data-open="false">
                 <div class="faq-panel-inner">
@@ -604,7 +576,7 @@
     </section>
 
     <!-- Cierre editorial en contraste profundo -->
-    <section class="closing-band bg-dark py-20 text-canvas sm:py-24">
+    <section id="contacto" class="closing-band bg-dark py-20 text-canvas sm:py-24">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-xl">
@@ -704,14 +676,17 @@
         </span>
         <div class="leading-tight">
           <p class="!m-0 font-serif text-[1rem] font-medium text-ink">Lic. Martina Cona</p>
-          <p class="wa-popup-status !m-0 text-[11px] text-ink-secondary">Disponible para consultas</p>
+          <p class="!m-0 text-[11px] text-ink-secondary">Respondo personalmente por WhatsApp</p>
         </div>
       </div>
       <button id="wa-popup-close"
               type="button"
               class="wa-popup-close"
               aria-label="Cerrar mensaje de WhatsApp">
-        <i data-lucide="x" class="h-4 w-4" stroke-width="1.5"></i>
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
       </button>
     </div>
 
@@ -747,6 +722,6 @@
     </svg>
   </button>
 
-  <script defer src="js/main.js?v=7"></script>
+  <script defer src="js/main.js?v=8"></script>
 </body>
 </html>

@@ -670,21 +670,6 @@ a:hover .monogram-mark {
   color: var(--text-primary);
 }
 
-.wa-popup-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.wa-popup-status::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: #2f6f4f;
-  flex-shrink: 0;
-}
-
 .wa-popup-bubble {
   background: rgba(255, 255, 255, 0.58);
   border: 1px solid rgba(255, 255, 255, 0.78);
