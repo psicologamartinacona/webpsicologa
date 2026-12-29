@@ -757,11 +757,17 @@ button:focus-visible {
 .py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
 .tracking-\[0\.14em\] { letter-spacing: 0.14em; }
 .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+.h-3\.5 { height: 0.875rem; }
+.w-3\.5 { width: 0.875rem; }
 .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
 
 @media (min-width: 1024px) {
   .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lg\:gap-12 { gap: 3rem; }
+  .lg\:border-l { border-left-width: 1px; }
+  .lg\:border-t-0 { border-top-width: 0px; }
+  .lg\:pl-12 { padding-left: 3rem; }
+  .lg\:pt-0 { padding-top: 0px; }
 }
 
 /* Reduced motion */
