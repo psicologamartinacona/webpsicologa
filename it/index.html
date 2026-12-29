@@ -65,107 +65,137 @@
   <!-- Schema JSON-LD: @graph -->
   <script type="application/ld+json">
     {
-      "@context": "https://schema.org",
-      "@graph": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://psicologamartinacona.com/it#webpage",
+      "url": "https://psicologamartinacona.com/it",
+      "name": "Dott.ssa Martina Cona | Psicologa Psicoanalista Italiana in Argentina",
+      "isPartOf": {
+        "@id": "https://psicologamartinacona.com/#website"
+      },
+      "about": {
+        "@id": "https://psicologamartinacona.com/#psychologist"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://psicologamartinacona.com/assets/img/martina-cona.webp"
+      },
+      "inLanguage": "it",
+      "dateModified": "2026-12-28"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "WebPage",
-          "@id": "https://psicologamartinacona.com/it#webpage",
-          "url": "https://psicologamartinacona.com/it",
-          "name": "Dott.ssa Martina Cona | Psicologa Psicoanalista Italiana in Argentina",
-          "isPartOf": { "@id": "https://psicologamartinacona.com/#website" },
-          "about": { "@id": "https://psicologamartinacona.com/#psychologist" },
-          "primaryImageOfPage": {
-            "@type": "ImageObject",
-            "url": "https://psicologamartinacona.com/assets/img/martina-cona.webp"
-          },
-          "inLanguage": "it",
-          "dateModified": "2026-12-28"
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home (Italiano)",
+          "item": "https://psicologamartinacona.com/it"
+        }
+      ]
+    },
+    {
+      "@type": "Psychologist",
+      "@id": "https://psicologamartinacona.com/it#psychologist",
+      "name": "Dott.ssa Martina Cona",
+      "alternateName": [
+        "Lic. Martina Cona",
+        "Martina Cona Psicologa Italiana Argentina"
+      ],
+      "disambiguatingDescription": "Laureata in Psicologia presso l'Universidad del Aconcagua (Iscrizione professionale Mat. 6122, Mendoza). Pratica clinica indipendente di psicologia e psicoanalisi in italiano e spagnolo a Ciudad de Mendoza e online.",
+      "url": "https://psicologamartinacona.com/it",
+      "hasMap": "https://g.page/r/CbbRabeUrbqxEAI/review",
+      "image": "https://psicologamartinacona.com/assets/img/martina-cona.webp",
+      "logo": "https://psicologamartinacona.com/assets/img/apple-touch-icon.png",
+      "telephone": "+5492612729847",
+      "priceRange": "$$",
+      "medicalSpecialty": "Psychotherapy",
+      "knowsLanguage": [
+        "it",
+        "es-AR"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+5492612729847",
+        "contactType": "customer service",
+        "availableLanguage": [
+          "it",
+          "es",
+          "es-AR"
+        ]
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ciudad de Mendoza",
+        "addressRegion": "Mendoza",
+        "addressCountry": "AR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -32.8895,
+        "longitude": -68.8458
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Ciudad de Mendoza"
         },
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home (Italiano)", "item": "https://psicologamartinacona.com/it" }
-          ]
+          "@type": "Country",
+          "name": "Argentina"
         },
         {
-          "@type": "Psychologist",
-          "@id": "https://psicologamartinacona.com/it#psychologist",
-          "name": "Dott.ssa Martina Cona",
-          "alternateName": ["Lic. Martina Cona", "Martina Cona Psicologa Italiana Argentina"],
-          "disambiguatingDescription": "Laureata in Psicologia presso l'Universidad del Aconcagua (Iscrizione professionale Mat. 6122, Mendoza). Pratica clinica indipendente di psicologia e psicoanalisi in italiano e spagnolo a Ciudad de Mendoza e online.",
-          "url": "https://psicologamartinacona.com/it",
-          "image": "https://psicologamartinacona.com/assets/img/martina-cona.webp",
-          "logo": "https://psicologamartinacona.com/assets/img/apple-touch-icon.png",
-          "telephone": "+5492612729847",
-          "priceRange": "$$",
-          "medicalSpecialty": "Psychotherapy",
-          "knowsLanguage": ["it", "es-AR"],
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+5492612729847",
-            "contactType": "customer service",
-            "availableLanguage": ["it", "es", "es-AR"]
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Ciudad de Mendoza",
-            "addressRegion": "Mendoza",
-            "addressCountry": "AR"
-          },
-          "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": -32.8895,
-            "longitude": -68.8458
-          },
-          "areaServed": [
-            { "@type": "City", "name": "Ciudad de Mendoza" },
-            { "@type": "Country", "name": "Argentina" },
-            { "@type": "Country", "name": "Italia" }
-          ],
-          "sameAs": [
-            "https://wa.me/5492612729847",
-            "https://www.linkedin.com/in/martina-cona-223a98232/"
-          ]
+          "@type": "Country",
+          "name": "Italia"
+        }
+      ],
+      "sameAs": [
+        "https://wa.me/5492612729847",
+        "https://www.linkedin.com/in/martina-cona-223a98232/",
+        "https://g.page/r/CbbRabeUrbqxEAI/review"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Le sedute si svolgono interamente in italiano?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sì. Parlo italiano a livello madrelingua e svolgo l'intero percorso clinico in italiano, sia in studio a Ciudad de Mendoza sia online per italiani residenti in Argentina o all'estero."
+          }
         },
         {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Le sedute si svolgono interamente in italiano?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Sì. Parlo italiano a livello madrelingua e svolgo l'intero percorso clinico in italiano, sia in studio a Ciudad de Mendoza sia online per italiani residenti in Argentina o all'estero."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Chi può iniziare un percorso?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Accompagno percorsi clinici per adolescenti, giovani e adulti, sia in presenza a Mendoza sia in modalità online."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Lavori con assicurazioni sanitarie (obras sociales) o privatamente?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Lavoro sia con obras sociales sia in modalità privata. Scrivimi su WhatsApp indicando la tua copertura o preferenza e ti confermo privatamente disponibilità e dettagli."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Come prenotare un primo colloquio e quanto dura?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Scrivimi su WhatsApp indicando brevemente se preferisci sedute in presenza o online. Ogni incontro dura tra i 45 e i 50 minuti e il primo colloquio serve ad ascoltarti e concordare insieme come procedere."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Chi può iniziare un percorso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Accompagno percorsi clinici per adolescenti, giovani e adulti, sia in presenza a Mendoza sia in modalità online."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lavori con assicurazioni sanitarie (obras sociales) o privatamente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lavoro sia con obras sociales sia in modalità privata. Scrivimi su WhatsApp indicando la tua copertura o preferenza e ti confermo privatamente disponibilità e dettagli."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Come prenotare un primo colloquio e quanto dura?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scrivimi su WhatsApp indicando brevemente se preferisci sedute in presenza o online. Ogni incontro dura tra i 45 e i 50 minuti e il primo colloquio serve ad ascoltarti e concordare insieme come procedere."
+          }
         }
       ]
     }
+  ]
+}
   </script>
 </head>
 <body class="bg-canvas text-ink antialiased">
@@ -512,7 +542,7 @@
               Scrivimi su WhatsApp per conoscere la disponibilità oraria o chiarire qualsiasi dubbio prima di iniziare.
             </p>
           </div>
-          <div class="reveal shrink-0" style="--reveal-delay: 120ms">
+          <div class="reveal flex shrink-0 flex-col items-stretch gap-3 sm:items-end" style="--reveal-delay: 120ms">
             <a href="https://wa.me/5492612729847?text=Ciao%20Martina,%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20chiedere%20disponibilit%C3%A0%20per%20una%20prima%20seduta."
                target="_blank"
                rel="noopener noreferrer"
@@ -520,6 +550,12 @@
                class="btn-light inline-flex w-full items-center justify-center gap-2.5 text-sm font-medium sm:w-auto">
               <svg width="16" height="16" class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm5.79 14.12c-.24.68-1.42 1.31-1.95 1.39-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/></svg>
               <span>Scrivimi su WhatsApp</span>
+            </a>
+            <a href="https://g.page/r/CbbRabeUrbqxEAI/review"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="text-center text-xs text-canvas/70 transition-colors hover:text-canvas sm:text-right">
+              Sei già paziente? Lascia una recensione su Google ↗
             </a>
           </div>
         </div>
@@ -556,6 +592,7 @@
         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-secondary md:col-span-3 md:flex-col md:items-end">
           <a href="/it/guide" class="nav-link">Guide e temi</a>
           <a href="/" lang="es-AR" class="nav-link">Versión en Español</a>
+          <a href="https://g.page/r/CbbRabeUrbqxEAI/review" target="_blank" rel="noopener noreferrer" class="nav-link inline-flex items-center gap-1.5"><span>Recensioni Google</span><span aria-hidden="true">↗</span></a>
           <a href="https://www.linkedin.com/in/martina-cona-223a98232/" target="_blank" rel="noopener noreferrer" class="nav-link inline-flex items-center gap-1.5"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
           <a href="https://wa.me/5492612729847?text=Ciao%20Martina,%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20chiedere%20disponibilit%C3%A0%20per%20una%20prima%20seduta." target="_blank" rel="noopener noreferrer" class="font-medium text-primary transition-colors hover:text-primary-hover">WhatsApp ↗</a>
         </div>
